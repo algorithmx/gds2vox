@@ -11,9 +11,9 @@ non-uniform 3D voxel grids, with support for:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
-import warnings
+import pathlib
 
 import numpy as np
 import numpy.typing as npt
@@ -76,13 +76,16 @@ class VoxelGrid:
                         total_volume += self.get_voxel_volume(i, j, k)
         return total_volume
 
-    def export_numpy(self, filename: str) -> None:
-        np.savez(filename,
-                 x_coords=self.x_coords,
-                 y_coords=self.y_coords,
-                 z_coords=self.z_coords,
-                 voxel_map=self.voxel_map,
-                 material_map=self.material_map)
+    def export_numpy(self, filename: str | pathlib.Path) -> None:
+        """Export voxel grid to compressed NPZ file.
+
+        Args:
+            filename: Output file path (should have .npz extension)
+
+        Note:
+            Stores: x_coords, y_coords, z_coords, voxel_map, material_map, layer_map
+        """
+        save_voxel_grid(self, filename)
 
 
 class NonUniformVoxelizer:
@@ -433,6 +436,90 @@ def component_to_voxel_grid(
     )
 
     return voxelizer.voxelize(default_material=default_material)
+
+
+def save_voxel_grid(
+    voxel_grid: VoxelGrid,
+    filepath: str | pathlib.Path,
+    format: str = "npz",
+) -> None:
+    """Save voxel grid to file.
+
+    Args:
+        voxel_grid: The VoxelGrid to save
+        filepath: Output file path (should have .npz extension)
+        format: Format ('npz' or 'npy'). Default is 'npz' (recommended).
+
+    Note:
+        NPZ format stores:
+        - x_coords, y_coords, z_coords: Grid boundary arrays
+        - voxel_map: 3D array of material IDs (occupation)
+        - material_map: Dict mapping material IDs to names
+        - layer_map: Optional dict mapping material IDs to layer info
+        - metadata: Version and shape info for validation
+    """
+    filepath = pathlib.Path(filepath)
+
+    if format == "npz":
+        data: dict[str, Any] = {
+            "x_coords": voxel_grid.x_coords,
+            "y_coords": voxel_grid.y_coords,
+            "z_coords": voxel_grid.z_coords,
+            "voxel_map": voxel_grid.voxel_map,
+            "material_map": voxel_grid.material_map,
+            "_metadata": {
+                "version": "1.0",
+                "shape": voxel_grid.shape,
+                "num_filled": voxel_grid.num_filled_voxels,
+            },
+        }
+        if voxel_grid.layer_map is not None:
+            data["layer_map"] = voxel_grid.layer_map
+        np.savez_compressed(filepath, **data)
+    elif format == "npy":
+        np.save(filepath, voxel_grid.voxel_map)
+    else:
+        raise ValueError(f"Unknown format: {format}")
+
+
+def load_voxel_grid(filepath: str | pathlib.Path) -> VoxelGrid:
+    """Load voxel grid from NPZ file.
+
+    Args:
+        filepath: Path to saved voxel grid (.npz file)
+
+    Returns:
+        Loaded VoxelGrid with all coordinates and occupation data
+
+    Raises:
+        ValueError: If file format is not supported
+        FileNotFoundError: If file does not exist
+
+    Example:
+        >>> grid = load_voxel_grid("my_design.npz")
+        >>> print(f"Grid shape: {grid.shape}")
+        >>> print(f"X coords: {grid.x_coords}")
+        >>> print(f"Voxel occupation: {grid.voxel_map}")
+    """
+    filepath = pathlib.Path(filepath)
+
+    if filepath.suffix != ".npz":
+        raise ValueError(f"Only .npz format supported, got: {filepath.suffix}")
+
+    data = np.load(filepath, allow_pickle=True)
+
+    layer_map = data.get("layer_map", None)
+    if layer_map is not None:
+        layer_map = layer_map.item()
+
+    return VoxelGrid(
+        x_coords=data["x_coords"],
+        y_coords=data["y_coords"],
+        z_coords=data["z_coords"],
+        voxel_map=data["voxel_map"],
+        material_map=data["material_map"].item(),
+        layer_map=layer_map,
+    )
 
 
 # Synthetic test classes for demonstration without gdsfactory

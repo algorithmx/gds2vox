@@ -32,78 +32,96 @@ import gdsfactory as gf
 
 gf.gpdk.PDK.activate()
 
+LAYER_STACK_JSON = (
+    "/home/dabajabaza/Nutstore/Work/Project/gds2vox/rsfq_layer_stack.json"
+)
+
+with open(LAYER_STACK_JSON, "r") as f:
+    LAYER_STACK_DATA = json.load(f)
 
 RSFQ_LAYER_STACK = LayerStack(
     layers=dict(
         substrate=LayerLevel(
-            layer=LogicalLayer(layer=(99, 0)),
-            thickness=500.0,
-            zmin=-500.0,
-            material="si",
-            mesh_order=100,
+            layer=LogicalLayer(
+                layer=tuple(LAYER_STACK_DATA["layers"]["substrate"]["layer"])
+            ),
+            thickness=LAYER_STACK_DATA["layers"]["substrate"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["substrate"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["substrate"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["substrate"]["mesh_order"],
         ),
         m0_ground=LayerLevel(
-            layer=LogicalLayer(layer=(10, 0)),
-            thickness=0.2,
-            zmin=0.0,
-            material="nb",
-            mesh_order=90,
+            layer=LogicalLayer(
+                layer=tuple(LAYER_STACK_DATA["layers"]["m0_ground"]["layer"])
+            ),
+            thickness=LAYER_STACK_DATA["layers"]["m0_ground"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m0_ground"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m0_ground"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m0_ground"]["mesh_order"],
         ),
         m1=LayerLevel(
-            layer=LogicalLayer(layer=(19, 0)),
-            thickness=0.2,
-            zmin=0.5,
-            material="nb",
-            mesh_order=80,
+            layer=LogicalLayer(layer=tuple(LAYER_STACK_DATA["layers"]["m1"]["layer"])),
+            thickness=LAYER_STACK_DATA["layers"]["m1"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m1"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m1"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m1"]["mesh_order"],
         ),
         m2=LayerLevel(
-            layer=LogicalLayer(layer=(21, 0)),
-            thickness=0.2,
-            zmin=1.0,
-            material="nb",
-            mesh_order=70,
+            layer=LogicalLayer(layer=tuple(LAYER_STACK_DATA["layers"]["m2"]["layer"])),
+            thickness=LAYER_STACK_DATA["layers"]["m2"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m2"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m2"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m2"]["mesh_order"],
         ),
         m3_ground=LayerLevel(
-            layer=LogicalLayer(layer=(31, 0)),
-            thickness=0.3,
-            zmin=1.5,
-            material="nb",
-            mesh_order=60,
+            layer=LogicalLayer(
+                layer=tuple(LAYER_STACK_DATA["layers"]["m3_ground"]["layer"])
+            ),
+            thickness=LAYER_STACK_DATA["layers"]["m3_ground"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m3_ground"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m3_ground"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m3_ground"]["mesh_order"],
         ),
         r5_resistor=LayerLevel(
-            layer=LogicalLayer(layer=(52, 0)),
-            thickness=0.05,
-            zmin=2.0,
-            material="mn",
-            mesh_order=50,
+            layer=LogicalLayer(
+                layer=tuple(LAYER_STACK_DATA["layers"]["r5_resistor"]["layer"])
+            ),
+            thickness=LAYER_STACK_DATA["layers"]["r5_resistor"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["r5_resistor"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["r5_resistor"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["r5_resistor"]["mesh_order"],
         ),
         m5=LayerLevel(
-            layer=LogicalLayer(layer=(50, 0)),
-            thickness=0.4,
-            zmin=2.2,
-            material="nb",
-            mesh_order=40,
+            layer=LogicalLayer(layer=tuple(LAYER_STACK_DATA["layers"]["m5"]["layer"])),
+            thickness=LAYER_STACK_DATA["layers"]["m5"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m5"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m5"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m5"]["mesh_order"],
         ),
         j5_junction=LayerLevel(
-            layer=LogicalLayer(layer=(55, 0)),
-            thickness=0.1,
-            zmin=2.65,
-            material="jj",
-            mesh_order=30,
+            layer=LogicalLayer(
+                layer=tuple(LAYER_STACK_DATA["layers"]["j5_junction"]["layer"])
+            ),
+            thickness=LAYER_STACK_DATA["layers"]["j5_junction"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["j5_junction"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["j5_junction"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["j5_junction"]["mesh_order"],
         ),
         m6=LayerLevel(
-            layer=LogicalLayer(layer=(61, 0)),
-            thickness=0.5,
-            zmin=2.8,
-            material="nb",
-            mesh_order=20,
+            layer=LogicalLayer(layer=tuple(LAYER_STACK_DATA["layers"]["m6"]["layer"])),
+            thickness=LAYER_STACK_DATA["layers"]["m6"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m6"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m6"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m6"]["mesh_order"],
         ),
         m7_passivation=LayerLevel(
-            layer=LogicalLayer(layer=(70, 0)),
-            thickness=0.5,
-            zmin=3.3,
-            material="sio2",
-            mesh_order=10,
+            layer=LogicalLayer(
+                layer=tuple(LAYER_STACK_DATA["layers"]["m7_passivation"]["layer"])
+            ),
+            thickness=LAYER_STACK_DATA["layers"]["m7_passivation"]["thickness"],
+            zmin=LAYER_STACK_DATA["layers"]["m7_passivation"]["zmin"],
+            material=LAYER_STACK_DATA["layers"]["m7_passivation"]["material"],
+            mesh_order=LAYER_STACK_DATA["layers"]["m7_passivation"]["mesh_order"],
         ),
     )
 )
@@ -154,17 +172,25 @@ def get_layer_info_from_gds(filepath: str) -> Dict:
 def voxelize_component(
     component,
     layer_stack: LayerStack,
-    min_grid_size: float = 0.5,
+    min_grid_size: Optional[float] = None,
     max_grid_size: float = 10.0,
-    padding: float = 2.0,
+    padding: Optional[float] = None,
 ) -> VoxelGrid:
     """Voxelize a gdsfactory component."""
+    voxelization_params = LAYER_STACK_DATA.get("voxelization_params", {})
+    _min_grid = (
+        voxelization_params.get("min_grid_size", 0.001)
+        if min_grid_size is None
+        else min_grid_size
+    )
+    _padding = voxelization_params.get("padding", 0.5) if padding is None else padding
+
     voxelizer = NonUniformVoxelizer(
         component=component,
         layer_stack=layer_stack,
-        min_grid_size=min_grid_size,
+        min_grid_size=_min_grid,
         max_grid_size=max_grid_size,
-        padding=padding,
+        padding=_padding,
     )
 
     return voxelizer.voxelize(default_material="air")
@@ -178,11 +204,11 @@ def analyze_voxel_grid(voxel_grid: VoxelGrid) -> dict:
             continue
         volume = voxel_grid.get_material_volume(material_id)
         if volume > 0:
-            # Extract base material name (remove the layer suffix for summary)
-            base_material = material_name.split('_')[0]
-            if base_material not in volumes:
-                volumes[base_material] = 0.0
-            volumes[base_material] += volume
+            volumes[material_name] = volume
+
+    material_map = {}
+    for k, v in voxel_grid.material_map.items():
+        material_map[str(k)] = v
 
     return {
         "nx": voxel_grid.nx,
@@ -191,16 +217,16 @@ def analyze_voxel_grid(voxel_grid: VoxelGrid) -> dict:
         "total_voxels": voxel_grid.num_voxels,
         "filled_voxels": voxel_grid.num_filled_voxels,
         "volumes": volumes,
-        "detailed_materials": voxel_grid.material_map,
+        "material_map": material_map,
     }
 
 
 def test_rsfqlib_voxelization(
     rsfqlib_path: str = "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib",
     output_dir: str = "/home/dabajabaza/Nutstore/Work/Project/gds2vox/implementation2/rsfq_results",
-    min_grid_size: float = 0.5,
+    min_grid_size: Optional[float] = None,
     max_grid_size: float = 10.0,
-    padding: float = 2.0,
+    padding: Optional[float] = None,
     max_files: Optional[int] = None,
 ):
     """Test voxelization on all RSFQlib GDS files.
@@ -219,7 +245,7 @@ def test_rsfqlib_voxelization(
 
     results = []
     gds_files = sorted(list(Path(rsfqlib_path).rglob("*.GDS")))
-    
+
     if max_files is not None:
         gds_files = gds_files[:max_files]
 
@@ -257,6 +283,7 @@ def test_rsfqlib_voxelization(
             stats = analyze_voxel_grid(voxel_grid)
 
             result = {
+                "name": layer_info.get("name", component_name),
                 "component_name": component_name,
                 "gds_path": str(gds_path),
                 "nx": stats["nx"],
@@ -265,6 +292,7 @@ def test_rsfqlib_voxelization(
                 "total_voxels": stats["total_voxels"],
                 "filled_voxels": stats["filled_voxels"],
                 "volumes": stats["volumes"],
+                "material_map": stats["material_map"],
                 "layers_found": len(layer_info["layers"]),
                 "elapsed_time": elapsed,
                 "bbox": {
@@ -332,9 +360,9 @@ def test_rsfqlib_voxelization(
         elif isinstance(obj, list):
             return [convert_to_serializable(item) for item in obj]
         return obj
-    
+
     results_serializable = convert_to_serializable(results)
-    
+
     results_path = os.path.join(output_dir, "rsfqlib_voxelization_results.json")
     with open(results_path, "w") as f:
         json.dump(
@@ -440,8 +468,11 @@ def generate_report(results: list, output_path: str):
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description='RSFQlib Voxelization Test')
-    parser.add_argument('--max-files', type=int, default=None, help='Maximum number of files to process')
+
+    parser = argparse.ArgumentParser(description="RSFQlib Voxelization Test")
+    parser.add_argument(
+        "--max-files", type=int, default=None, help="Maximum number of files to process"
+    )
     args = parser.parse_args()
-    
+
     results = test_rsfqlib_voxelization(max_files=args.max_files)

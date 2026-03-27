@@ -1,14 +1,3 @@
----
-AIGC:
-    ContentProducer: Minimax Agent AI
-    ContentPropagator: Minimax Agent AI
-    Label: AIGC
-    ProduceID: "00000000000000000000000000000000"
-    PropagateID: "00000000000000000000000000000000"
-    ReservedCode1: 3045022100c3e9cdd0d9a19460495162f4bf5d84e387d42ce42a8b833772837f29538919970220460f4271e1672103b1453c7ad641ef10c1115b655ca77b24c90a069cff735b8f
-    ReservedCode2: 304502201f4c5b43eb5151d4f59afd0c3bd4269d1f6db64e8235ff64c113ccd49b570605022100d03358cd853a1782d6c1acbc84d4ce115b46021aae48ee88ab4f0ee9ea82cca3
----
-
 # RSFQlib Voxelization Report
 
 **Author:** MiniMax Agent  
@@ -55,41 +44,41 @@ This report presents the results of non-uniform voxelization testing on 35 RSFQ 
 
 | Component | Voxels (X×Y×Z) | Total Voxels | Processing Time | Material Volumes |
 |------------|-----------------|--------------|-----------------|-----------------|
-| mitll_ALWAYS0T_ASYNC | 2×2×18 | 72 | 0.002s |  |
-| mitll_ALWAYS0T_ASYNC_NOA | 2×2×18 | 72 | 0.002s |  |
-| mitll_ALWAYS0T_SYNC | 2×2×18 | 72 | 0.002s |  |
-| mitll_ALWAYS0T_SYNC_NOA | 2×2×18 | 72 | 0.002s |  |
-| mitll_ALWAYS0_ASYNC | 2×2×18 | 72 | 0.002s |  |
-| mitll_ALWAYS0_ASYNC_NOA | 2×2×18 | 72 | 0.002s |  |
-| mitll_ALWAYS0_SYNC | 2×2×18 | 72 | 0.003s |  |
-| mitll_ALWAYS0_SYNC_NOA | 2×2×18 | 72 | 0.003s |  |
-| mitll_AND2 | 2×2×18 | 72 | 0.005s |  |
-| mitll_AND2T | 2×2×18 | 72 | 0.006s |  |
-| mitll_BUFF | 2×2×18 | 72 | 0.004s |  |
-| mitll_BUFFT | 2×2×18 | 72 | 0.002s |  |
-| mitll_DCSFQ | 2×2×18 | 72 | 0.003s |  |
-| mitll_DCSFQ-PTLTX | 2×2×18 | 72 | 0.003s |  |
-| mitll_DFF | 2×2×18 | 72 | 0.003s |  |
-| mitll_DFFT | 2×2×18 | 72 | 0.003s |  |
-| mitll_JTL | 2×2×18 | 72 | 0.003s |  |
-| mitll_JTLT | 2×2×18 | 72 | 0.003s |  |
-| mitll_MERGE | 2×2×18 | 72 | 0.004s |  |
-| mitll_MERGET | 2×2×18 | 72 | 0.005s |  |
-| mitll_NDRO | 2×2×18 | 72 | 0.005s |  |
-| mitll_NDROT | 2×2×18 | 72 | 0.005s |  |
-| mitll_NOT | 2×2×18 | 72 | 0.005s |  |
-| mitll_NOTT | 2×2×18 | 72 | 0.004s |  |
-| mitll_OR2 | 2×2×18 | 72 | 0.005s |  |
-| mitll_OR2T | 2×2×18 | 72 | 0.005s |  |
-| mitll_PTLRX | 2×2×18 | 72 | 0.002s |  |
-| mitll_PTLRX-SFQDC | 2×2×18 | 72 | 0.005s |  |
-| mitll_PTLTX | 2×2×18 | 72 | 0.002s |  |
-| mitll_SFQDC | 2×2×18 | 72 | 0.005s |  |
-| mitll_SPLIT | 2×2×18 | 72 | 0.002s |  |
-| mitll_SPLITT | 2×2×18 | 72 | 0.003s |  |
-| mitll_XNOR | 2×2×18 | 72 | 0.006s |  |
-| mitll_XOR | 2×2×18 | 72 | 0.004s |  |
-| mitll_XORT | 2×2×18 | 72 | 0.004s |  |
+| mitll_ALWAYS0T_ASYNC | 12×24×22 | 6,336 | 0.046s | nb: 5.725 |
+| mitll_ALWAYS0T_ASYNC_NOA | 12×17×22 | 4,488 | 0.008s | nb: 2.620 |
+| mitll_ALWAYS0T_SYNC | 13×31×22 | 8,866 | 0.013s | nb: 12.694 |
+| mitll_ALWAYS0T_SYNC_NOA | 12×24×22 | 6,336 | 0.010s | nb: 5.725 |
+| mitll_ALWAYS0_ASYNC | 58×48×22 | 61,248 | 0.081s | nb: 48.573 |
+| mitll_ALWAYS0_ASYNC_NOA | 28×36×22 | 22,176 | 0.030s | nb: 24.770 |
+| mitll_ALWAYS0_SYNC | 81×92×22 | 163,944 | 0.213s | nb: 82.679 |
+| mitll_ALWAYS0_SYNC_NOA | 58×48×22 | 61,248 | 0.081s | nb: 48.573 |
+| mitll_AND2 | 122×175×22 | 469,700 | 0.610s | nb: 135.530, sio2: 1.172 |
+| mitll_AND2T | 185×202×22 | 822,140 | 1.052s | nb: 7.280, sio2: 4.853 |
+| mitll_BUFF | 89×62×22 | 121,396 | 0.160s | nb: 158.737 |
+| mitll_BUFFT | 47×68×22 | 70,312 | 0.092s | nb: 41.717 |
+| mitll_DCSFQ | 64×56×22 | 78,848 | 0.104s | nb: 43.888, sio2: 0.637 |
+| mitll_DCSFQ-PTLTX | 56×63×22 | 77,616 | 0.102s | nb: 1.155, sio2: 0.770 |
+| mitll_DFF | 89×103×22 | 201,674 | 0.263s | nb: 102.517, sio2: 1.883 |
+| mitll_DFFT | 98×125×22 | 269,500 | 0.346s | nb: 2.710, sio2: 1.807 |
+| mitll_JTL | 33×34×22 | 24,684 | 0.034s | nb: 47.940 |
+| mitll_JTLT | 55×66×22 | 79,860 | 0.105s | nb: 3.690, sio2: 2.460 |
+| mitll_MERGE | 83×75×22 | 136,950 | 0.181s | nb: 106.062, sio2: 13.771 |
+| mitll_MERGET | 128×139×22 | 391,424 | 0.504s | nb: 8.457, sio2: 5.638 |
+| mitll_NDRO | 121×129×22 | 343,398 | 0.444s | nb: 108.664, sio2: 6.839 |
+| mitll_NDROT | 173×129×22 | 490,974 | 0.630s | nb: 0.920, sio2: 30.228 |
+| mitll_NOT | 96×99×22 | 209,088 | 0.273s | nb: 149.004, sio2: 0.967 |
+| mitll_NOTT | 117×121×22 | 311,454 | 0.398s | nb: 116.304 |
+| mitll_OR2 | 121×135×22 | 359,370 | 0.472s | nb: 113.431, sio2: 10.793 |
+| mitll_OR2T | 170×232×22 | 867,680 | 1.116s | nb: 9.964, sio2: 6.643 |
+| mitll_PTLRX | 64×73×22 | 102,784 | 0.134s | nb: 50.666 |
+| mitll_PTLRX-SFQDC | 119×134×22 | 350,812 | 0.455s | nb: 4.753, sio2: 3.169 |
+| mitll_PTLTX | 48×51×22 | 53,856 | 0.072s | nb: 42.450 |
+| mitll_SFQDC | 117×115×22 | 296,010 | 0.391s | nb: 130.406, sio2: 6.028 |
+| mitll_SPLIT | 65×80×22 | 114,400 | 0.152s | nb: 86.828, sio2: 0.865 |
+| mitll_SPLITT | 64×77×22 | 108,416 | 0.142s | nb: 2.256, sio2: 1.504 |
+| mitll_XNOR | 187×199×22 | 818,686 | 1.057s | nb: 196.392, sio2: 8.372 |
+| mitll_XOR | 109×114×22 | 273,372 | 0.353s | nb: 87.021 |
+| mitll_XORT | 142×122×22 | 381,128 | 0.496s | nb: 104.290 |
 
 ## Technical Notes
 
@@ -101,6 +90,6 @@ This report presents the results of non-uniform voxelization testing on 35 RSFQ 
 ## Conclusions
 
 - Successfully voxelized 35 RSFQ cell components
-- Average voxel count per component: 72
+- Average voxel count per component: 233,148
 - Non-uniform grid provides efficient representation of RSFQ structures
 - Material assignment correctly maps to Nb/Mn Josephson junction layers

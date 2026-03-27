@@ -33,6 +33,7 @@ class VoxelGrid:
         z_coords: Array of z-boundary coordinates (length Nz+1)
         voxel_map: 3D array (Nx, Ny, Nz) of material IDs
         material_map: Dictionary mapping material IDs to material names
+        layer_map: Optional dictionary mapping material IDs to layer info
     """
 
     x_coords: npt.NDArray[np.float64]
@@ -40,6 +41,7 @@ class VoxelGrid:
     z_coords: npt.NDArray[np.float64]
     voxel_map: npt.NDArray[np.int32]
     material_map: dict[int, str]
+    layer_map: dict[int, Any] | None = None
 
     @property
     def nx(self) -> int:
@@ -134,6 +136,24 @@ class VoxelGrid:
             'zmax': float(self.z_coords.max()),
         }
 
+    @property
+    def shape(self) -> tuple[int, int, int]:
+        """Grid shape (nx, ny, nz)."""
+        return (self.nx, self.ny, self.nz)
+
+    @property
+    def num_filled_voxels(self) -> int:
+        """Number of non-empty voxels."""
+        return int(np.count_nonzero(self.voxel_map))
+
+    def export_numpy(self, filepath: str | pathlib.Path) -> None:
+        """Export voxel grid to compressed NPZ file.
+
+        Args:
+            filepath: Output file path (should have .npz extension)
+        """
+        save_voxel_grid(self, filepath)
+
     def summary(self) -> str:
         """Generate a summary string of the voxel grid."""
         lines = [
@@ -141,6 +161,7 @@ class VoxelGrid:
             "=" * 40,
             f"Dimensions: {self.nx} x {self.ny} x {self.nz}",
             f"Total voxels: {self.total_voxels:,}",
+            f"Filled voxels: {self.num_filled_voxels:,}",
             f"X range: [{self.x_coords.min():.4f}, {self.x_coords.max():.4f}] um",
             f"Y range: [{self.y_coords.min():.4f}, {self.y_coords.max():.4f}] um",
             f"Z range: [{self.z_coords.min():.4f}, {self.z_coords.max():.4f}] um",
@@ -607,62 +628,87 @@ def component_to_voxel_grid(
 
 def save_voxel_grid(
     voxel_grid: VoxelGrid,
-    filepath: pathlib.Path,
-    format: str = "npz"
+    filepath: str | pathlib.Path,
+    format: str = "npz",
 ) -> None:
     """Save voxel grid to file.
 
     Args:
         voxel_grid: The VoxelGrid to save
-        filepath: Output file path
-        format: Format ('npz' or 'npy')
+        filepath: Output file path (should have .npz extension)
+        format: Format ('npz' or 'npy'). Default is 'npz' (recommended).
+
+    Note:
+        NPZ format stores:
+        - x_coords, y_coords, z_coords: Grid boundary arrays
+        - voxel_map: 3D array of material IDs (occupation)
+        - material_map: Dict mapping material IDs to names
+        - layer_map: Optional dict mapping material IDs to layer info
+        - metadata: Version and shape info for validation
     """
     filepath = pathlib.Path(filepath)
 
     if format == "npz":
-        np.savez_compressed(
-            filepath,
-            x_coords=voxel_grid.x_coords,
-            y_coords=voxel_grid.y_coords,
-            z_coords=voxel_grid.z_coords,
-            voxel_map=voxel_grid.voxel_map,
-            material_map=voxel_grid.material_map,
-        )
+        data = {
+            "x_coords": voxel_grid.x_coords,
+            "y_coords": voxel_grid.y_coords,
+            "z_coords": voxel_grid.z_coords,
+            "voxel_map": voxel_grid.voxel_map,
+            "material_map": voxel_grid.material_map,
+            "layer_map": voxel_grid.layer_map if voxel_grid.layer_map else {},
+            "_metadata": {
+                "version": "1.0",
+                "shape": voxel_grid.shape,
+                "num_filled": voxel_grid.num_filled_voxels,
+            },
+        }
+        np.savez_compressed(filepath, **data)
     elif format == "npy":
+        # Simple format: just the voxel map
         np.save(filepath, voxel_grid.voxel_map)
-        # Save coordinates as separate files
-        filepath.with_suffix(".x_coords.npy").write_bytes(
-            voxel_grid.x_coords.tobytes()
-        )
-        filepath.with_suffix(".y_coords.npy").write_bytes(
-            voxel_grid.y_coords.tobytes()
-        )
-        filepath.with_suffix(".z_coords.npy").write_bytes(
-            voxel_grid.z_coords.tobytes()
-        )
     else:
         raise ValueError(f"Unknown format: {format}")
 
 
-def load_voxel_grid(filepath: pathlib.Path) -> VoxelGrid:
-    """Load voxel grid from file.
+def load_voxel_grid(filepath: str | pathlib.Path) -> VoxelGrid:
+    """Load voxel grid from NPZ file.
 
     Args:
-        filepath: Path to saved voxel grid
+        filepath: Path to saved voxel grid (.npz file)
 
     Returns:
-        Loaded VoxelGrid
+        Loaded VoxelGrid with all coordinates and occupation data
+
+    Raises:
+        ValueError: If file format is not supported
+        FileNotFoundError: If file does not exist
+
+    Example:
+        >>> grid = load_voxel_grid("my_design.npz")
+        >>> print(grid.summary())
+        >>> print(f"Grid shape: {grid.shape}")
+        >>> print(f"X coords: {grid.x_coords}")
+        >>> print(f"Voxel occupation: {grid.voxel_map}")
     """
     filepath = pathlib.Path(filepath)
 
-    if filepath.suffix == ".npz":
-        data = np.load(filepath)
-        return VoxelGrid(
-            x_coords=data["x_coords"],
-            y_coords=data["y_coords"],
-            z_coords=data["z_coords"],
-            voxel_map=data["voxel_map"],
-            material_map=data["material_map"].item(),
-        )
-    else:
-        raise ValueError(f"Unknown format: {filepath.suffix}")
+    if filepath.suffix != ".npz":
+        raise ValueError(f"Only .npz format supported, got: {filepath.suffix}")
+
+    data = np.load(filepath, allow_pickle=True)
+
+    # Extract layer_map if present
+    layer_map = data.get("layer_map", None)
+    if layer_map is not None:
+        layer_map = layer_map.item()
+        if layer_map == {}:
+            layer_map = None
+
+    return VoxelGrid(
+        x_coords=data["x_coords"],
+        y_coords=data["y_coords"],
+        z_coords=data["z_coords"],
+        voxel_map=data["voxel_map"],
+        material_map=data["material_map"].item(),
+        layer_map=layer_map,
+    )

@@ -8,19 +8,21 @@
   "results": [
     {
       "name": "THmitll_ALWAYS0T_ASYNC_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0T_ASYNC/THmitll_ALWAYS0T_ASYNC_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0T_ASYNC/THmitll_ALWAYS0T_ASYNC_v3p0.GDS",
+      "nx": 12,
+      "ny": 24,
+      "nz": 22,
+      "total_voxels": 6336,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.01,
+        "xmax": 10.000000000000002,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.00000000000001
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 5.725
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -28,30 +30,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0021448135375976562,
+      "elapsed_time": 0.04600238800048828,
       "component_name": "mitll_ALWAYS0T_ASYNC"
     },
     {
       "name": "THmitll_ALWAYS0T_ASYNC_NOA_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0T_ASYNC_NOA/THmitll_ALWAYS0T_ASYNC_NOA_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0T_ASYNC_NOA/THmitll_ALWAYS0T_ASYNC_NOA_v3p0.GDS",
+      "nx": 12,
+      "ny": 17,
+      "nz": 22,
+      "total_voxels": 4488,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.01,
+        "xmax": 10.000000000000002,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.00000000000001
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 2.620000000000001
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -59,30 +66,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0018184185028076172,
+      "elapsed_time": 0.007615089416503906,
       "component_name": "mitll_ALWAYS0T_ASYNC_NOA"
     },
     {
       "name": "THmitll_ALWAYS0T_SYNC_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0T_SYNC/THmitll_ALWAYS0T_SYNC_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0T_SYNC/THmitll_ALWAYS0T_SYNC_v3p0.GDS",
+      "nx": 13,
+      "ny": 31,
+      "nz": 22,
+      "total_voxels": 8866,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.01,
+        "xmax": 10.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 12.693750000000001
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -90,30 +102,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0018813610076904297,
+      "elapsed_time": 0.013199567794799805,
       "component_name": "mitll_ALWAYS0T_SYNC"
     },
     {
       "name": "THmitll_ALWAYS0T_SYNC_NOA_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0T_SYNC_NOA/THmitll_ALWAYS0T_SYNC_NOA_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0T_SYNC_NOA/THmitll_ALWAYS0T_SYNC_NOA_v3p0.GDS",
+      "nx": 12,
+      "ny": 24,
+      "nz": 22,
+      "total_voxels": 6336,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.01,
+        "xmax": 10.000000000000002,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.00000000000001
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 5.725
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -121,30 +138,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.001722097396850586,
+      "elapsed_time": 0.009813785552978516,
       "component_name": "mitll_ALWAYS0T_SYNC_NOA"
     },
     {
       "name": "THmitll_ALWAYS0_ASYNC_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0_ASYNC/THmitll_ALWAYS0_ASYNC_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0_ASYNC/THmitll_ALWAYS0_ASYNC_v3p0.GDS",
+      "nx": 58,
+      "ny": 48,
+      "nz": 22,
+      "total_voxels": 61248,
       "layers_found": 4,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02005,
+        "xmin": -0.05,
+        "xmax": 20.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 48.57300000000006
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -152,30 +174,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002254009246826172,
+      "elapsed_time": 0.08123564720153809,
       "component_name": "mitll_ALWAYS0_ASYNC"
     },
     {
       "name": "THmitll_ALWAYS0_ASYNC_NOA_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0_ASYNC_NOA/THmitll_ALWAYS0_ASYNC_NOA_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0_ASYNC_NOA/THmitll_ALWAYS0_ASYNC_NOA_v3p0.GDS",
+      "nx": 28,
+      "ny": 36,
+      "nz": 22,
+      "total_voxels": 22176,
       "layers_found": 4,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.01005,
+        "xmax": 10.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 24.770249999999987
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -183,30 +210,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0015347003936767578,
+      "elapsed_time": 0.030354022979736328,
       "component_name": "mitll_ALWAYS0_ASYNC_NOA"
     },
     {
       "name": "THmitll_ALWAYS0_SYNC_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0_SYNC/THmitll_ALWAYS0_SYNC_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0_SYNC/THmitll_ALWAYS0_SYNC_v3p0.GDS",
+      "nx": 81,
+      "ny": 92,
+      "nz": 22,
+      "total_voxels": 163944,
       "layers_found": 4,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02005,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.06999999999999999
+        "xmin": -0.05,
+        "xmax": 20.05,
+        "ymin": -0.05,
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 82.67925000000022
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -214,30 +246,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0026159286499023438,
+      "elapsed_time": 0.2132110595703125,
       "component_name": "mitll_ALWAYS0_SYNC"
     },
     {
       "name": "THmitll_ALWAYS0_SYNC_NOA_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_ALWAYS0_SYNC_NOA/THmitll_ALWAYS0_SYNC_NOA_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_ALWAYS0_SYNC_NOA/THmitll_ALWAYS0_SYNC_NOA_v3p0.GDS",
+      "nx": 58,
+      "ny": 48,
+      "nz": 22,
+      "total_voxels": 61248,
       "layers_found": 4,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02005,
+        "xmin": -0.05,
+        "xmax": 20.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 48.57300000000006
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -245,30 +282,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002585172653198242,
+      "elapsed_time": 0.08105039596557617,
       "component_name": "mitll_ALWAYS0_SYNC_NOA"
     },
     {
       "name": "THmitll_AND2_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_AND2/THmitll_AND2_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_AND2/THmitll_AND2_v3p0.GDS",
+      "nx": 122,
+      "ny": 175,
+      "nz": 22,
+      "total_voxels": 469700,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.05005,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.07005
+        "xmin": -0.05,
+        "xmax": 50.050000000000004,
+        "ymin": -0.05,
+        "ymax": 70.05
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 135.52968749999877,
+        "sio2": 1.1721250000000019
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -276,30 +319,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.004920482635498047,
+      "elapsed_time": 0.609879732131958,
       "component_name": "mitll_AND2"
     },
     {
       "name": "THmitll_AND2T_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_AND2T/THmitll_AND2T_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_AND2T/THmitll_AND2T_v3p0.GDS",
+      "nx": 185,
+      "ny": 202,
+      "nz": 22,
+      "total_voxels": 822140,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.049999999999999996,
+        "xmax": 50.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 7.2798750000000085,
+        "sio2": 4.853250000000005
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -307,30 +356,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.00634312629699707,
+      "elapsed_time": 1.0522198677062988,
       "component_name": "mitll_AND2T"
     },
     {
       "name": "THmitll_BUFF_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_BUFF/THmitll_BUFF_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_BUFF/THmitll_BUFF_v3p0.GDS",
+      "nx": 89,
+      "ny": 62,
+      "nz": 22,
+      "total_voxels": 121396,
       "layers_found": 4,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.03005,
+        "xmin": -0.05,
+        "xmax": 30.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 158.73712499999962
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -338,30 +392,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.003612518310546875,
+      "elapsed_time": 0.1597754955291748,
       "component_name": "mitll_BUFF"
     },
     {
       "name": "THmitll_BUFFT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_BUFFT/THmitll_BUFFT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_BUFFT/THmitll_BUFFT_v3p0.GDS",
+      "nx": 47,
+      "ny": 68,
+      "nz": 22,
+      "total_voxels": 70312,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.02,
+        "xmax": 20.000000000000004,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.00000000000001
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 41.71687500000007
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -369,30 +428,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002430438995361328,
+      "elapsed_time": 0.09235358238220215,
       "component_name": "mitll_BUFFT"
     },
     {
       "name": "THmitll_DCSFQ_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_DCSFQ/THmitll_DCSFQ_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_DCSFQ/THmitll_DCSFQ_v3p0.GDS",
+      "nx": 64,
+      "ny": 56,
+      "nz": 22,
+      "total_voxels": 78848,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02005,
+        "xmin": -0.05,
+        "xmax": 20.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 43.88775000000004,
+        "sio2": 0.6365000000000036
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -400,30 +465,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002723217010498047,
+      "elapsed_time": 0.10427212715148926,
       "component_name": "mitll_DCSFQ"
     },
     {
       "name": "THmitll_DCSFQ-PTLTX_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_DCSFQ-PTLTX/THmitll_DCSFQ-PTLTX_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_DCSFQ-PTLTX/THmitll_DCSFQ-PTLTX_v3p0.GDS",
+      "nx": 56,
+      "ny": 63,
+      "nz": 22,
+      "total_voxels": 77616,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02,
+        "xmin": -0.05000000000000001,
+        "xmax": 20.000000000000004,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.00000000000001
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 1.154999999999997,
+        "sio2": 0.7699999999999991
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -431,30 +502,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0033054351806640625,
+      "elapsed_time": 0.10238766670227051,
       "component_name": "mitll_DCSFQ-PTLTX"
     },
     {
       "name": "THmitll_DFF_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_DFF/THmitll_DFF_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_DFF/THmitll_DFF_v3p0.GDS",
+      "nx": 89,
+      "ny": 103,
+      "nz": 22,
+      "total_voxels": 201674,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.03005,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.06999999999999999
+        "xmin": -0.05,
+        "xmax": 30.05,
+        "ymin": -0.05,
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 102.5167500000005,
+        "sio2": 1.8830000000000024
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -462,30 +539,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.003481626510620117,
+      "elapsed_time": 0.26275014877319336,
       "component_name": "mitll_DFF"
     },
     {
       "name": "THmitll_DFFT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_DFFT/THmitll_DFFT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_DFFT/THmitll_DFFT_v3p0.GDS",
+      "nx": 98,
+      "ny": 125,
+      "nz": 22,
+      "total_voxels": 269500,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.03,
+        "xmax": 30.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 2.71049999999999,
+        "sio2": 1.8069999999999953
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -493,30 +576,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0034880638122558594,
+      "elapsed_time": 0.3459036350250244,
       "component_name": "mitll_DFFT"
     },
     {
       "name": "THmitll_JTL_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_JTL/THmitll_JTL_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_JTL/THmitll_JTL_v3p0.GDS",
+      "nx": 33,
+      "ny": 34,
+      "nz": 22,
+      "total_voxels": 24684,
       "layers_found": 4,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02005,
+        "xmin": -0.05,
+        "xmax": 20.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 47.94000000000004
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -524,30 +612,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0025568008422851562,
+      "elapsed_time": 0.03375649452209473,
       "component_name": "mitll_JTL"
     },
     {
       "name": "THmitll_JTLT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_JTLT/THmitll_JTLT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_JTLT/THmitll_JTLT_v3p0.GDS",
+      "nx": 55,
+      "ny": 66,
+      "nz": 22,
+      "total_voxels": 79860,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.02,
+        "xmax": 20.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 3.69,
+        "sio2": 2.4600000000000026
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -555,30 +649,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0026056766510009766,
+      "elapsed_time": 0.10500001907348633,
       "component_name": "mitll_JTLT"
     },
     {
       "name": "THmitll_MERGE_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_MERGE/THmitll_MERGE_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_MERGE/THmitll_MERGE_v3p0.GDS",
+      "nx": 83,
+      "ny": 75,
+      "nz": 22,
+      "total_voxels": 136950,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.03005,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.06999999999999999
+        "xmin": -0.05,
+        "xmax": 30.05,
+        "ymin": -0.05,
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 106.06162500000003,
+        "sio2": 13.771000000000019
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -586,30 +686,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0035314559936523438,
+      "elapsed_time": 0.18084383010864258,
       "component_name": "mitll_MERGE"
     },
     {
       "name": "THmitll_MERGET_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_MERGET/THmitll_MERGET_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_MERGET/THmitll_MERGET_v3p0.GDS",
+      "nx": 128,
+      "ny": 139,
+      "nz": 22,
+      "total_voxels": 391424,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.049999999999999996,
+        "xmax": 50.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 8.457,
+        "sio2": 5.638000000000007
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -617,30 +723,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.005128145217895508,
+      "elapsed_time": 0.5035600662231445,
       "component_name": "mitll_MERGET"
     },
     {
       "name": "THmitll_NDRO_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_NDRO/THmitll_NDRO_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_NDRO/THmitll_NDRO_v3p0.GDS",
+      "nx": 121,
+      "ny": 129,
+      "nz": 22,
+      "total_voxels": 343398,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.040049999999999995,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.07005
+        "xmin": -0.05,
+        "xmax": 40.050000000000004,
+        "ymin": -0.05,
+        "ymax": 70.05
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 108.66374999999935,
+        "sio2": 6.838750000000007
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -648,30 +760,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.005216360092163086,
+      "elapsed_time": 0.44417667388916016,
       "component_name": "mitll_NDRO"
     },
     {
       "name": "THmitll_NDROT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_NDROT/THmitll_NDROT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_NDROT/THmitll_NDROT_v3p0.GDS",
+      "nx": 173,
+      "ny": 129,
+      "nz": 22,
+      "total_voxels": 490974,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.049999999999999996,
+        "xmax": 50.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 0.9204374999999999,
+        "sio2": 30.22768749999992
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -679,30 +797,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.004769086837768555,
+      "elapsed_time": 0.6295578479766846,
       "component_name": "mitll_NDROT"
     },
     {
       "name": "THmitll_NOT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_NOT/THmitll_NOT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_NOT/THmitll_NOT_v3p0.GDS",
+      "nx": 96,
+      "ny": 99,
+      "nz": 22,
+      "total_voxels": 209088,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.040049999999999995,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.06999999999999999
+        "xmin": -0.05,
+        "xmax": 40.050000000000004,
+        "ymin": -0.05,
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 149.00362499999986,
+        "sio2": 0.9670000000000027
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -710,30 +834,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.00455021858215332,
+      "elapsed_time": 0.272707462310791,
       "component_name": "mitll_NOT"
     },
     {
       "name": "THmitll_NOTT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_NOTT/THmitll_NOTT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_NOTT/THmitll_NOTT_v3p0.GDS",
+      "nx": 117,
+      "ny": 121,
+      "nz": 22,
+      "total_voxels": 311454,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.04,
+        "xmax": 40.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 116.30374999999951
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -741,30 +870,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0039370059967041016,
+      "elapsed_time": 0.39843273162841797,
       "component_name": "mitll_NOTT"
     },
     {
       "name": "THmitll_OR2_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_OR2/THmitll_OR2_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_OR2/THmitll_OR2_v3p0.GDS",
+      "nx": 121,
+      "ny": 135,
+      "nz": 22,
+      "total_voxels": 359370,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.040049999999999995,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.07005
+        "xmin": -0.05,
+        "xmax": 40.050000000000004,
+        "ymin": -0.05,
+        "ymax": 70.05
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 113.43074999999939,
+        "sio2": 10.793000000000028
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -772,30 +907,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.004912137985229492,
+      "elapsed_time": 0.47202253341674805,
       "component_name": "mitll_OR2"
     },
     {
       "name": "THmitll_OR2T_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_OR2T/THmitll_OR2T_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_OR2T/THmitll_OR2T_v3p0.GDS",
+      "nx": 170,
+      "ny": 232,
+      "nz": 22,
+      "total_voxels": 867680,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.04,
+        "xmax": 40.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 9.96431250000003,
+        "sio2": 6.64287500000001
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -803,30 +944,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.005123615264892578,
+      "elapsed_time": 1.1155531406402588,
       "component_name": "mitll_OR2T"
     },
     {
       "name": "THmitll_PTLRX_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_PTLRX/THmitll_PTLRX_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_PTLRX/THmitll_PTLRX_v3p0.GDS",
+      "nx": 64,
+      "ny": 73,
+      "nz": 22,
+      "total_voxels": 102784,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.02005,
+        "xmax": 20.05,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 50.66625000000015
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -834,30 +980,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002382040023803711,
+      "elapsed_time": 0.1335299015045166,
       "component_name": "mitll_PTLRX"
     },
     {
       "name": "THmitll_PTLRX-SFQDC_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_PTLRX-SFQDC/THmitll_PTLRX-SFQDC_v3p0.gds",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_PTLRX-SFQDC/THmitll_PTLRX-SFQDC_v3p0.gds",
+      "nx": 119,
+      "ny": 134,
+      "nz": 22,
+      "total_voxels": 350812,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.040049999999999995,
+        "xmax": 40.050000000000004,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 4.753125000000005,
+        "sio2": 3.1687500000000024
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -865,30 +1017,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0050296783447265625,
+      "elapsed_time": 0.45482921600341797,
       "component_name": "mitll_PTLRX-SFQDC"
     },
     {
       "name": "THmitll_PTLTX_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_PTLTX/THmitll_PTLTX_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_PTLTX/THmitll_PTLTX_v3p0.GDS",
+      "nx": 48,
+      "ny": 51,
+      "nz": 22,
+      "total_voxels": 53856,
       "layers_found": 3,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02,
+        "xmin": -0.05,
+        "xmax": 20.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 42.450000000000124
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -896,30 +1053,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002306699752807617,
+      "elapsed_time": 0.07153487205505371,
       "component_name": "mitll_PTLTX"
     },
     {
       "name": "THmitll_SFQDC_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_SFQDC/THmitll_SFQDC_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_SFQDC/THmitll_SFQDC_v3p0.GDS",
+      "nx": 117,
+      "ny": 115,
+      "nz": 22,
+      "total_voxels": 296010,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.040049999999999995,
+        "xmin": -0.05,
+        "xmax": 40.050000000000004,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 130.40587499999893,
+        "sio2": 6.028000000000005
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -927,30 +1090,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.005159139633178711,
+      "elapsed_time": 0.3914334774017334,
       "component_name": "mitll_SFQDC"
     },
     {
       "name": "THmitll_SPLIT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_SPLIT/THmitll_SPLIT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_SPLIT/THmitll_SPLIT_v3p0.GDS",
+      "nx": 65,
+      "ny": 80,
+      "nz": 22,
+      "total_voxels": 114400,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.02005,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.06999999999999999
+        "xmin": -0.05,
+        "xmax": 20.05,
+        "ymin": -0.05,
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 86.82806250000003,
+        "sio2": 0.8645000000000003
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -958,30 +1127,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002463102340698242,
+      "elapsed_time": 0.15185117721557617,
       "component_name": "mitll_SPLIT"
     },
     {
       "name": "THmitll_SPLITT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_SPLITT/THmitll_SPLITT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_SPLITT/THmitll_SPLITT_v3p0.GDS",
+      "nx": 64,
+      "ny": 77,
+      "nz": 22,
+      "total_voxels": 108416,
       "layers_found": 6,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.03,
+        "xmax": 30.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 2.2559999999999962,
+        "sio2": 1.5039999999999998
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -989,30 +1164,36 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.002911806106567383,
+      "elapsed_time": 0.14165306091308594,
       "component_name": "mitll_SPLITT"
     },
     {
       "name": "THmitll_XNOR_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_XNOR/THmitll_XNOR_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_XNOR/THmitll_XNOR_v3p0.GDS",
+      "nx": 187,
+      "ny": 199,
+      "nz": 22,
+      "total_voxels": 818686,
       "layers_found": 6,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.06005,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.07005
+        "xmin": -0.05,
+        "xmax": 60.050000000000004,
+        "ymin": -0.05,
+        "ymax": 70.05
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 196.39218749999776,
+        "sio2": 8.371624999999996
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -1020,30 +1201,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.005944728851318359,
+      "elapsed_time": 1.0572080612182617,
       "component_name": "mitll_XNOR"
     },
     {
       "name": "THmitll_XOR_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_XOR/THmitll_XOR_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_XOR/THmitll_XOR_v3p0.GDS",
+      "nx": 109,
+      "ny": 114,
+      "nz": 22,
+      "total_voxels": 273372,
       "layers_found": 4,
       "bbox": {
-        "xmin": -4.9999999999999996e-05,
-        "xmax": 0.040049999999999995,
-        "ymin": -4.9999999999999996e-05,
-        "ymax": 0.07005
+        "xmin": -0.05,
+        "xmax": 40.050000000000004,
+        "ymin": -0.05,
+        "ymax": 70.05
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 87.02062499999913
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -1051,30 +1237,35 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0036046504974365234,
+      "elapsed_time": 0.3534975051879883,
       "component_name": "mitll_XOR"
     },
     {
       "name": "THmitll_XORT_v3p0",
-      "gds_path": "/workspace/RSFQlib/RSFQlib/mitll_XORT/THmitll_XORT_v3p0.GDS",
-      "nx": 2,
-      "ny": 2,
-      "nz": 18,
-      "total_voxels": 72,
+      "gds_path": "/home/dabajabaza/Nutstore/Work/Project/sc_transmission_line/Rapid_Single_Flux_Quantum/RSFQlib/RSFQlib/mitll_XORT/THmitll_XORT_v3p0.GDS",
+      "nx": 142,
+      "ny": 122,
+      "nz": 22,
+      "total_voxels": 381128,
       "layers_found": 3,
       "bbox": {
         "xmin": 0.0,
-        "xmax": 0.049999999999999996,
+        "xmax": 50.0,
         "ymin": 0.0,
-        "ymax": 0.06999999999999999
+        "ymax": 70.0
       },
-      "volumes": {},
+      "volumes": {
+        "nb": 104.29000000000023
+      },
       "material_map": {
         "0": "air",
         "1": "si",
@@ -1082,13 +1273,16 @@
         "3": "nb",
         "4": "nb",
         "5": "nb",
-        "6": "mn",
-        "7": "nb",
-        "8": "jj",
-        "9": "nb",
-        "10": "sio2"
+        "6": "nb",
+        "7": "mn",
+        "8": "nb",
+        "9": "jj",
+        "10": "nb",
+        "11": "nb",
+        "12": "sio2",
+        "13": "nb"
       },
-      "elapsed_time": 0.0043985843658447266,
+      "elapsed_time": 0.4956483840942383,
       "component_name": "mitll_XORT"
     }
   ]

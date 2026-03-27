@@ -1,0 +1,104 @@
+{
+  "name": "RSFQ_layer_stack",
+  "description": "MIT 13-Layer Nb Process RSFQ Layer Stack",
+  "version": "v3p0",
+  "source": "RSFQlib / MIT Lincoln Laboratory SFQ Process",
+  "voxelization_params": {
+    "min_grid_size": 0.001,
+    "max_grid_size": 10.0,
+    "padding": 0.001
+  },
+  "layers": {
+    "substrate": {
+      "layer": [99, 0],
+      "material": "si",
+      "zmin": -500.0,
+      "thickness": 500.0,
+      "mesh_order": 100
+    },
+    "m0_ground": {
+      "layer": [10, 0],
+      "material": "nb",
+      "zmin": 0.0,
+      "thickness": 0.2,
+      "mesh_order": 90
+    },
+    "m1": {
+      "layer": [19, 0],
+      "material": "nb",
+      "zmin": 0.5,
+      "thickness": 0.2,
+      "mesh_order": 80
+    },
+    "m2": {
+      "layer": [21, 0],
+      "material": "nb",
+      "zmin": 1.0,
+      "thickness": 0.2,
+      "mesh_order": 70
+    },
+    "m3_ground": {
+      "layer": [31, 0],
+      "material": "nb",
+      "zmin": 1.5,
+      "thickness": 0.3,
+      "mesh_order": 60
+    },
+    "m4_ground": {
+      "layer": [40, 0],
+      "material": "nb",
+      "zmin": 1.9,
+      "thickness": 0.2,
+      "mesh_order": 55
+    },
+    "r5_resistor": {
+      "layer": [52, 0],
+      "material": "mn",
+      "zmin": 2.0,
+      "thickness": 0.05,
+      "mesh_order": 50
+    },
+    "m5": {
+      "layer": [50, 0],
+      "material": "nb",
+      "zmin": 2.2,
+      "thickness": 0.4,
+      "mesh_order": 40
+    },
+    "j5_junction": {
+      "layer": [55, 0],
+      "material": "jj",
+      "zmin": 2.65,
+      "thickness": 0.1,
+      "mesh_order": 30
+    },
+    "m6": {
+      "layer": [61, 0],
+      "material": "nb",
+      "zmin": 2.8,
+      "thickness": 0.2,
+      "mesh_order": 25
+    },
+    "m6_top": {
+      "layer": [60, 0],
+      "material": "nb",
+      "zmin": 3.0,
+      "thickness": 0.3,
+      "mesh_order": 20
+    },
+    "m7_passivation": {
+      "layer": [70, 0],
+      "material": "sio2",
+      "zmin": 3.3,
+      "thickness": 0.5,
+      "mesh_order": 10
+    },
+    "vdd": {
+      "layer": [1, 0],
+      "material": "nb",
+      "zmin": 3.5,
+      "thickness": 0.2,
+      "mesh_order": 5
+    }
+  }
+}
