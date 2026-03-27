@@ -269,11 +269,13 @@ class NonUniformVoxelizer:
         for level_name, level in self.layer_stack.layers.items():
             layer_tuple = self._get_layer_tuple(level)
             if layer_tuple is not None:
-                material_name = level.material or level_name
+                # Use level_name for unique identification, include material in name
+                material_name = level.material or "unknown"
+                unique_name = f"{material_name}_{level_name}"
 
                 if layer_tuple not in self._layer_materials:
                     self._layer_materials[layer_tuple] = material_id
-                    material_map[material_id] = material_name
+                    material_map[material_id] = unique_name
                     material_id += 1
 
         self._material_names = material_map
@@ -327,6 +329,21 @@ class NonUniformVoxelizer:
         if use_mesh_order:
             layer_items.sort(key=lambda x: x[1].mesh_order)
 
+        # Pre-compute x and y centers for efficiency
+        x_centers = (self.x_grid[:-1] + self.x_grid[1:]) / 2
+        y_centers = (self.y_grid[:-1] + self.y_grid[1:]) / 2
+        
+        # Create 2D grid of voxel centers
+        xx, yy = np.meshgrid(x_centers, y_centers, indexing='ij')
+        
+        # Import shapely for vectorized point-in-polygon testing
+        try:
+            from shapely.geometry import Polygon, Point
+            from shapely.vectorized import contains
+            HAS_SHAPELY = True
+        except ImportError:
+            HAS_SHAPELY = False
+
         for level_name, level in layer_items:
             layer_tuple = self._get_layer_tuple(level)
             if layer_tuple is None or layer_tuple not in self.polygons_per_layer:
@@ -344,16 +361,42 @@ class NonUniformVoxelizer:
             )
 
             for k in range(k_start, min(k_end, nz)):
-                for i in range(nx):
-                    x_center = (self.x_grid[i] + self.x_grid[i + 1]) / 2
-
-                    for j in range(ny):
-                        y_center = (self.y_grid[j] + self.y_grid[j + 1]) / 2
-
-                        for polygon in polygons:
-                            if self._point_in_polygon(x_center, y_center, polygon):
-                                voxel_array[i, j, k] = material_id
-                                break
+                for polygon_pts in polygons:
+                    # Find bounding box of polygon for early pruning
+                    poly_xmin, poly_ymin = polygon_pts.min(axis=0)
+                    poly_xmax, poly_ymax = polygon_pts.max(axis=0)
+                    
+                    # Find range of indices to check
+                    i_start = np.searchsorted(x_centers, poly_xmin, side='left')
+                    i_end = np.searchsorted(x_centers, poly_xmax, side='right')
+                    j_start = np.searchsorted(y_centers, poly_ymin, side='left')
+                    j_end = np.searchsorted(y_centers, poly_ymax, side='right')
+                    
+                    # Clamp to valid range
+                    i_start = max(0, i_start)
+                    i_end = min(nx, i_end)
+                    j_start = max(0, j_start)
+                    j_end = min(ny, j_end)
+                    
+                    if i_start >= i_end or j_start >= j_end:
+                        continue
+                    
+                    # Extract subgrid for this polygon's bounding box
+                    sub_xx = xx[i_start:i_end, j_start:j_end]
+                    sub_yy = yy[i_start:i_end, j_start:j_end]
+                    
+                    if HAS_SHAPELY:
+                        # Vectorized point-in-polygon test using shapely
+                        poly = Polygon(polygon_pts)
+                        # Flatten arrays for vectorized operation
+                        mask = contains(poly, sub_xx.ravel(), sub_yy.ravel()).reshape(sub_xx.shape)
+                        voxel_array[i_start:i_end, j_start:j_end, k][mask] = material_id
+                    else:
+                        # Fallback to naive loop
+                        for i in range(i_start, i_end):
+                            for j in range(j_start, j_end):
+                                if self._point_in_polygon(x_centers[i], y_centers[j], polygon_pts):
+                                    voxel_array[i, j, k] = material_id
 
         return VoxelGrid(
             x_coords=self.x_grid,

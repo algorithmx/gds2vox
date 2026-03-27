@@ -178,7 +178,11 @@ def analyze_voxel_grid(voxel_grid: VoxelGrid) -> dict:
             continue
         volume = voxel_grid.get_material_volume(material_id)
         if volume > 0:
-            volumes[material_name] = volume
+            # Extract base material name (remove the layer suffix for summary)
+            base_material = material_name.split('_')[0]
+            if base_material not in volumes:
+                volumes[base_material] = 0.0
+            volumes[base_material] += volume
 
     return {
         "nx": voxel_grid.nx,
@@ -187,6 +191,7 @@ def analyze_voxel_grid(voxel_grid: VoxelGrid) -> dict:
         "total_voxels": voxel_grid.num_voxels,
         "filled_voxels": voxel_grid.num_filled_voxels,
         "volumes": volumes,
+        "detailed_materials": voxel_grid.material_map,
     }
 
 
@@ -196,6 +201,7 @@ def test_rsfqlib_voxelization(
     min_grid_size: float = 0.5,
     max_grid_size: float = 10.0,
     padding: float = 2.0,
+    max_files: Optional[int] = None,
 ):
     """Test voxelization on all RSFQlib GDS files.
 
@@ -212,7 +218,10 @@ def test_rsfqlib_voxelization(
     os.makedirs(output_dir, exist_ok=True)
 
     results = []
-    gds_files = list(Path(rsfqlib_path).rglob("*.GDS"))
+    gds_files = sorted(list(Path(rsfqlib_path).rglob("*.GDS")))
+    
+    if max_files is not None:
+        gds_files = gds_files[:max_files]
 
     print("=" * 70)
     print("RSFQlib Voxelization Test Results (implementation2)")
@@ -220,9 +229,11 @@ def test_rsfqlib_voxelization(
     print(f"\nTesting {len(gds_files)} GDS files from {rsfqlib_path}")
     print(f"RSFQ Layer Stack: MIT 13-Layer Nb Process")
     print(f"Voxelizer Settings: min_grid={min_grid_size}um, max_grid={max_grid_size}um")
+    if max_files:
+        print(f"Limited to first {max_files} files")
     print()
 
-    for i, gds_path in enumerate(sorted(gds_files)):
+    for i, gds_path in enumerate(gds_files):
         component_name = gds_path.parent.name
         print(f"[{i + 1}/{len(gds_files)}] Processing: {component_name}")
 
@@ -308,6 +319,22 @@ def test_rsfqlib_voxelization(
                 max_vol = max(r["volumes"][mat] for r in mat_results)
                 print(f"  {mat}: avg={avg_vol:.4f} um^3, max={max_vol:.4f} um^3")
 
+    # Convert numpy types to Python native types for JSON serialization
+    def convert_to_serializable(obj):
+        if isinstance(obj, np.integer):
+            return int(obj)
+        elif isinstance(obj, np.floating):
+            return float(obj)
+        elif isinstance(obj, np.ndarray):
+            return obj.tolist()
+        elif isinstance(obj, dict):
+            return {k: convert_to_serializable(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [convert_to_serializable(item) for item in obj]
+        return obj
+    
+    results_serializable = convert_to_serializable(results)
+    
     results_path = os.path.join(output_dir, "rsfqlib_voxelization_results.json")
     with open(results_path, "w") as f:
         json.dump(
@@ -321,7 +348,7 @@ def test_rsfqlib_voxelization(
                     "max_grid_size": max_grid_size,
                     "padding": padding,
                 },
-                "results": results,
+                "results": results_serializable,
             },
             f,
             indent=2,
@@ -380,7 +407,7 @@ def generate_report(results: list, output_path: str):
             nx, ny, nz = r["nx"], r["ny"], r["nz"]
             volumes_str = ", ".join([f"{k}: {v:.3f}" for k, v in r["volumes"].items()])
             f.write(
-                f"| {r['component_name']} | {nx}×{ny}×nz | {r['total_voxels']:,} | {r['filled_voxels']:,} | {r.get('elapsed_time', 0):.3f}s | {volumes_str} |\n"
+                f"| {r['component_name']} | {nx}×{ny}×{nz} | {r['total_voxels']:,} | {r['filled_voxels']:,} | {r.get('elapsed_time', 0):.3f}s | {volumes_str} |\n"
             )
 
         f.write("\n## Technical Notes\n\n")
@@ -412,4 +439,9 @@ def generate_report(results: list, output_path: str):
 
 
 if __name__ == "__main__":
-    results = test_rsfqlib_voxelization()
+    import argparse
+    parser = argparse.ArgumentParser(description='RSFQlib Voxelization Test')
+    parser.add_argument('--max-files', type=int, default=None, help='Maximum number of files to process')
+    args = parser.parse_args()
+    
+    results = test_rsfqlib_voxelization(max_files=args.max_files)
