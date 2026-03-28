@@ -6,3 +6,7 @@ __pycache__/
 .pytest_cache/
 examples/RSFQ/results/
 *.npz
+node_modules/
+*/node_modules/
+viewer/dist/
+viewer/testdata/
