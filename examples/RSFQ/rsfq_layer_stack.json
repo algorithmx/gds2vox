@@ -1,8 +1,8 @@
 {
-  "name": "RSFQ_layer_stack",
-  "description": "MIT 13-Layer Nb Process RSFQ Layer Stack",
+  "name": "MIT_LL_SFQ4ee_layer_stack",
+  "description": "MIT Lincoln Laboratory SFQ4ee 8-Nb-Layer Fully Planarized Process. Based on: Tolpygo et al., arXiv:1509.05081, IEEE Trans. Appl. Supercond. 2016. All thicknesses in micrometers.",
   "version": "v3p0",
-  "source": "RSFQlib / MIT Lincoln Laboratory SFQ Process",
+  "source": "RSFQlib Cell Library v3.0 / SPIRA MIT process database / arXiv:1509.05081",
   "voxelization_params": {
     "min_grid_size": 0.001,
     "max_grid_size": 10.0,
@@ -14,91 +14,193 @@
       "material": "si",
       "zmin": -500.0,
       "thickness": 500.0,
-      "mesh_order": 100
+      "mesh_order": 100,
+      "description": "Silicon substrate"
     },
-    "m0_ground": {
+
+    "m0": {
       "layer": [10, 0],
       "material": "nb",
       "zmin": 0.0,
       "thickness": 0.2,
-      "mesh_order": 90
+      "mesh_order": 90,
+      "description": "Metal 0 - Bottom bias routing (Nb, 200 nm)"
     },
-    "m1": {
-      "layer": [19, 0],
+    "i0": {
+      "layer": [11, 0],
       "material": "nb",
-      "zmin": 0.5,
+      "zmin": 0.2,
       "thickness": 0.2,
-      "mesh_order": 80
+      "mesh_order": 89,
+      "description": "Via M0-M1 (etched holes in 200 nm SiO2, filled with Nb)"
     },
-    "m2": {
+
+    "m1": {
+      "layer": [20, 0],
+      "material": "nb",
+      "zmin": 0.4,
+      "thickness": 0.2,
+      "mesh_order": 80,
+      "description": "Metal 1 - Horizontal routing (Nb, 200 nm)"
+    },
+    "i1": {
       "layer": [21, 0],
+      "material": "nb",
+      "zmin": 0.6,
+      "thickness": 0.2,
+      "mesh_order": 79,
+      "description": "Via M1-M2 (etched holes in 200 nm SiO2, filled with Nb)"
+    },
+
+    "m2": {
+      "layer": [30, 0],
+      "material": "nb",
+      "zmin": 0.8,
+      "thickness": 0.2,
+      "mesh_order": 75,
+      "description": "Metal 2 - Vertical routing (Nb, 200 nm)"
+    },
+    "i2": {
+      "layer": [31, 0],
       "material": "nb",
       "zmin": 1.0,
       "thickness": 0.2,
-      "mesh_order": 70
+      "mesh_order": 74,
+      "description": "Via M2-M3 (etched holes in 200 nm SiO2, filled with Nb)"
     },
-    "m3_ground": {
-      "layer": [31, 0],
+
+    "m3": {
+      "layer": [33, 0],
       "material": "nb",
-      "zmin": 1.5,
-      "thickness": 0.3,
-      "mesh_order": 60
+      "zmin": 1.2,
+      "thickness": 0.2,
+      "mesh_order": 70,
+      "description": "Metal 3 - Signal routing (Nb, 200 nm). Not present in current RSFQlib cells"
     },
+    "i3": {
+      "layer": [34, 0],
+      "material": "nb",
+      "zmin": 1.4,
+      "thickness": 0.2,
+      "mesh_order": 69,
+      "description": "Via M3-M4 (etched holes in 200 nm SiO2, filled with Nb). Not present in current RSFQlib cells"
+    },
+
     "m4_ground": {
       "layer": [40, 0],
       "material": "nb",
-      "zmin": 1.9,
+      "zmin": 1.6,
       "thickness": 0.2,
-      "mesh_order": 55
+      "mesh_order": 65,
+      "description": "Metal 4 - Ground plane (Nb, 200 nm)"
     },
-    "r5_resistor": {
-      "layer": [52, 0],
-      "material": "mn",
-      "zmin": 2.0,
-      "thickness": 0.05,
-      "mesh_order": 50
+    "i4": {
+      "layer": [41, 0],
+      "material": "nb",
+      "zmin": 1.8,
+      "thickness": 0.2,
+      "mesh_order": 64,
+      "description": "Via M4-M5 / ground via (etched holes in 200 nm SiO2, filled with Nb)"
     },
+
     "m5": {
       "layer": [50, 0],
       "material": "nb",
-      "zmin": 2.2,
-      "thickness": 0.4,
-      "mesh_order": 40
+      "zmin": 2.0,
+      "thickness": 0.135,
+      "mesh_order": 60,
+      "description": "Metal 5 - JJ base electrode (Nb, 135 nm)"
     },
     "j5_junction": {
-      "layer": [55, 0],
+      "layer": [51, 0],
       "material": "jj",
-      "zmin": 2.65,
-      "thickness": 0.1,
-      "mesh_order": 30
+      "zmin": 2.135,
+      "thickness": 0.17,
+      "mesh_order": 55,
+      "description": "Josephson junction - Nb/AlOx/Nb trilayer (~170 nm). Jc=100 uA/um2, min dia=700 nm"
     },
-    "m6": {
-      "layer": [61, 0],
+    "i5": {
+      "layer": [52, 0],
       "material": "nb",
-      "zmin": 2.8,
-      "thickness": 0.2,
-      "mesh_order": 25
+      "zmin": 2.135,
+      "thickness": 0.28,
+      "mesh_order": 58,
+      "description": "Via M5-M6 (holes in 170 nm SiO2 dielectric, filled with Nb). Connects M5 to M6 through JJ region"
     },
-    "m6_top": {
+    "c5j_junction_contact": {
+      "layer": [54, 0],
+      "material": "nb",
+      "zmin": 2.305,
+      "thickness": 0.11,
+      "mesh_order": 52,
+      "description": "Junction contact via (through SiO2 to M6, connects JJ counter-electrode to M6)"
+    },
+    "r5_resistor": {
+      "layer": [55, 0],
+      "material": "mo",
+      "zmin": 2.305,
+      "thickness": 0.04,
+      "mesh_order": 50,
+      "description": "Shunt resistor (Mo, 40 nm, 2 Ohm/sq)"
+    },
+    "c5r_resistor_contact": {
+      "layer": [56, 0],
+      "material": "nb",
+      "zmin": 2.345,
+      "thickness": 0.07,
+      "mesh_order": 48,
+      "description": "Resistor contact via (through 70 nm SiO2 to M6, connects R5 to M6)"
+    },
+
+    "m6": {
       "layer": [60, 0],
       "material": "nb",
-      "zmin": 3.0,
-      "thickness": 0.3,
-      "mesh_order": 20
-    },
-    "m7_passivation": {
-      "layer": [70, 0],
-      "material": "sio2",
-      "zmin": 3.3,
-      "thickness": 0.5,
-      "mesh_order": 10
-    },
-    "vdd": {
-      "layer": [1, 0],
-      "material": "nb",
-      "zmin": 3.5,
+      "zmin": 2.415,
       "thickness": 0.2,
-      "mesh_order": 5
+      "mesh_order": 40,
+      "description": "Metal 6 - JJ counter-electrode / inductor metal (Nb, 200 nm)"
+    },
+    "i6": {
+      "layer": [61, 0],
+      "material": "nb",
+      "zmin": 2.615,
+      "thickness": 0.2,
+      "mesh_order": 39,
+      "description": "Via M6-M7 (etched holes in 200 nm SiO2, filled with Nb)"
+    },
+
+    "m7": {
+      "layer": [70, 0],
+      "material": "nb",
+      "zmin": 2.815,
+      "thickness": 0.2,
+      "mesh_order": 30,
+      "description": "Metal 7 - Top metal / bonding pads / RF routing (Nb, 200 nm)"
+    },
+
+    "border": {
+      "layer": [1, 0],
+      "material": "annotation",
+      "zmin": 3.015,
+      "thickness": 0.001,
+      "mesh_order": 5,
+      "description": "Cell border / outline (annotation layer, not a physical layer)"
+    },
+    "text": {
+      "layer": [2, 0],
+      "material": "annotation",
+      "zmin": 3.015,
+      "thickness": 0.001,
+      "mesh_order": 4,
+      "description": "Text / labels (annotation layer, not a physical layer)"
+    },
+    "annotation_19": {
+      "layer": [19, 0],
+      "material": "annotation",
+      "zmin": 3.015,
+      "thickness": 0.001,
+      "mesh_order": 3,
+      "description": "Special annotation layer (purpose TBD, not a physical layer)"
     }
   }
 }
