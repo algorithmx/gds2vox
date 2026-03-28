@@ -39,7 +39,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.04600238800048828,
+      "elapsed_time": 0.09414458274841309,
       "component_name": "mitll_ALWAYS0T_ASYNC"
     },
     {
@@ -75,7 +75,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.007615089416503906,
+      "elapsed_time": 0.007815361022949219,
       "component_name": "mitll_ALWAYS0T_ASYNC_NOA"
     },
     {
@@ -111,7 +111,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.013199567794799805,
+      "elapsed_time": 0.013321161270141602,
       "component_name": "mitll_ALWAYS0T_SYNC"
     },
     {
@@ -147,7 +147,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.009813785552978516,
+      "elapsed_time": 0.010333061218261719,
       "component_name": "mitll_ALWAYS0T_SYNC_NOA"
     },
     {
@@ -183,7 +183,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.08123564720153809,
+      "elapsed_time": 0.08149456977844238,
       "component_name": "mitll_ALWAYS0_ASYNC"
     },
     {
@@ -219,7 +219,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.030354022979736328,
+      "elapsed_time": 0.03168797492980957,
       "component_name": "mitll_ALWAYS0_ASYNC_NOA"
     },
     {
@@ -255,7 +255,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.2132110595703125,
+      "elapsed_time": 0.21650147438049316,
       "component_name": "mitll_ALWAYS0_SYNC"
     },
     {
@@ -291,7 +291,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.08105039596557617,
+      "elapsed_time": 0.08432555198669434,
       "component_name": "mitll_ALWAYS0_SYNC_NOA"
     },
     {
@@ -328,7 +328,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.609879732131958,
+      "elapsed_time": 0.6102509498596191,
       "component_name": "mitll_AND2"
     },
     {
@@ -365,7 +365,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 1.0522198677062988,
+      "elapsed_time": 1.0657107830047607,
       "component_name": "mitll_AND2T"
     },
     {
@@ -401,7 +401,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.1597754955291748,
+      "elapsed_time": 0.17044663429260254,
       "component_name": "mitll_BUFF"
     },
     {
@@ -437,7 +437,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.09235358238220215,
+      "elapsed_time": 0.10288786888122559,
       "component_name": "mitll_BUFFT"
     },
     {
@@ -474,7 +474,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.10427212715148926,
+      "elapsed_time": 0.10597467422485352,
       "component_name": "mitll_DCSFQ"
     },
     {
@@ -511,7 +511,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.10238766670227051,
+      "elapsed_time": 0.11267423629760742,
       "component_name": "mitll_DCSFQ-PTLTX"
     },
     {
@@ -548,7 +548,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.26275014877319336,
+      "elapsed_time": 0.2651810646057129,
       "component_name": "mitll_DFF"
     },
     {
@@ -585,7 +585,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.3459036350250244,
+      "elapsed_time": 0.3572118282318115,
       "component_name": "mitll_DFFT"
     },
     {
@@ -621,7 +621,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.03375649452209473,
+      "elapsed_time": 0.04452061653137207,
       "component_name": "mitll_JTL"
     },
     {
@@ -658,7 +658,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.10500001907348633,
+      "elapsed_time": 0.10688233375549316,
       "component_name": "mitll_JTLT"
     },
     {
@@ -695,7 +695,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.18084383010864258,
+      "elapsed_time": 0.19189453125,
       "component_name": "mitll_MERGE"
     },
     {
@@ -732,7 +732,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.5035600662231445,
+      "elapsed_time": 0.51481032371521,
       "component_name": "mitll_MERGET"
     },
     {
@@ -769,7 +769,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.44417667388916016,
+      "elapsed_time": 0.44646191596984863,
       "component_name": "mitll_NDRO"
     },
     {
@@ -806,7 +806,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.6295578479766846,
+      "elapsed_time": 0.6398451328277588,
       "component_name": "mitll_NDROT"
     },
     {
@@ -843,7 +843,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.272707462310791,
+      "elapsed_time": 0.28757429122924805,
       "component_name": "mitll_NOT"
     },
     {
@@ -879,7 +879,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.39843273162841797,
+      "elapsed_time": 0.41205692291259766,
       "component_name": "mitll_NOTT"
     },
     {
@@ -916,7 +916,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.47202253341674805,
+      "elapsed_time": 0.47774839401245117,
       "component_name": "mitll_OR2"
     },
     {
@@ -953,7 +953,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 1.1155531406402588,
+      "elapsed_time": 1.1157903671264648,
       "component_name": "mitll_OR2T"
     },
     {
@@ -989,7 +989,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.1335299015045166,
+      "elapsed_time": 0.14450788497924805,
       "component_name": "mitll_PTLRX"
     },
     {
@@ -1026,7 +1026,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.45482921600341797,
+      "elapsed_time": 0.4595637321472168,
       "component_name": "mitll_PTLRX-SFQDC"
     },
     {
@@ -1062,7 +1062,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.07153487205505371,
+      "elapsed_time": 0.08227896690368652,
       "component_name": "mitll_PTLTX"
     },
     {
@@ -1099,7 +1099,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.3914334774017334,
+      "elapsed_time": 0.394594669342041,
       "component_name": "mitll_SFQDC"
     },
     {
@@ -1136,7 +1136,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.15185117721557617,
+      "elapsed_time": 0.16211962699890137,
       "component_name": "mitll_SPLIT"
     },
     {
@@ -1173,7 +1173,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.14165306091308594,
+      "elapsed_time": 0.1519920825958252,
       "component_name": "mitll_SPLITT"
     },
     {
@@ -1210,7 +1210,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 1.0572080612182617,
+      "elapsed_time": 1.0672523975372314,
       "component_name": "mitll_XNOR"
     },
     {
@@ -1246,7 +1246,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.3534975051879883,
+      "elapsed_time": 0.36458778381347656,
       "component_name": "mitll_XOR"
     },
     {
@@ -1282,7 +1282,7 @@
         "12": "sio2",
         "13": "nb"
       },
-      "elapsed_time": 0.4956483840942383,
+      "elapsed_time": 0.5012683868408203,
       "component_name": "mitll_XORT"
     }
   ]
