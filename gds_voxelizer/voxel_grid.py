@@ -6,7 +6,6 @@ and the material name lookup.  Supports volume computation and NPZ I/O.
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
 
 import numpy as np
@@ -135,35 +134,54 @@ class VoxelGrid:
     # --- I/O ----------------------------------------------------------------
 
     def save(self, path: str) -> None:
-        """Save to ``.npz`` (compressed)."""
+        """Save to ``.npz`` (compressed).
+
+        Stores ``material_ids`` and ``material_names`` as separate typed
+        arrays for JavaScript compatibility (readable via numpy-ts).
+        Material names are stored as UTF-8 byte strings for compatibility.
+        """
         gx, gy, gz = self.grid.coords
-        metadata = {
-            "version": "1.0",
-            "shape": list(self.shape),
-            "num_filled": self.num_filled,
-            "snap_tol": self.grid.snap_tol,
-        }
+        ids = np.array(sorted(self.material_map.keys()), dtype=np.int32)
+        # Store names as UTF-8 byte strings (numpy-ts doesn't support Unicode)
+        names = np.array(
+            [self.material_map[int(i)].encode('utf-8') for i in ids],
+            dtype='S'
+        )
         np.savez_compressed(
             path,
             x_coords=gx,
             y_coords=gy,
             z_coords=gz,
             voxel_map=self.voxel_map,
-            material_map=np.array(self.material_map, dtype=object),
+            material_ids=ids,
+            material_names=names,
             snap_tol=np.array([self.grid.snap_tol]),
-            _metadata=np.array(json.dumps(metadata)),
         )
 
     @classmethod
     def load(cls, path: str) -> VoxelGrid:
-        """Load from ``.npz``."""
-        data = np.load(path, allow_pickle=True)
+        """Load from ``.npz``.
+
+        Expects the format with ``material_ids`` and ``material_names`` arrays.
+        Raises KeyError if these arrays are missing.
+        """
+        data = np.load(path)
         gx = data["x_coords"]
         gy = data["y_coords"]
         gz = data["z_coords"]
         snap_tol = float(data["snap_tol"][0])
         grid = Grid(coords=[gx, gy, gz], snap_tol=snap_tol)
-        material_map = dict(data["material_map"].item())
+
+        ids = data["material_ids"]
+        names = data["material_names"]
+        # Decode UTF-8 byte strings (stored as 'S' dtype for JS compatibility)
+        material_map = {}
+        for i in range(len(ids)):
+            name = names[i]
+            if isinstance(name, bytes):
+                name = name.decode('utf-8')
+            material_map[int(ids[i])] = str(name)
+
         return cls(
             grid=grid,
             voxel_map=data["voxel_map"],
