@@ -10,3 +10,4 @@ node_modules/
 */node_modules/
 viewer/dist/
 viewer/testdata/
+*.gds
