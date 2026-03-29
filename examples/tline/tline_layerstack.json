@@ -1,0 +1,44 @@
+{
+  "name": "tline_layer_stack",
+  "description": "Transmission line layer stack - simple 3-layer metal process",
+  "version": "v1.0",
+  "voxelization_params": {
+    "min_grid_size": 0.001,
+    "max_grid_size": 10.0,
+    "padding": 0.5
+  },
+  "layers": {
+    "substrate": {
+      "layer": [99, 0],
+      "material": "si",
+      "zmin": -500.0,
+      "thickness": 500.0,
+      "mesh_order": 100,
+      "description": "Silicon substrate"
+    },
+    "m1_signal": {
+      "layer": [68, 0],
+      "material": "al",
+      "zmin": 0.0,
+      "thickness": 0.35,
+      "mesh_order": 90,
+      "description": "Metal 1 - Signal layer (Al, 350 nm)"
+    },
+    "via13": {
+      "layer": [63, 0],
+      "material": "al",
+      "zmin": 0.35,
+      "thickness": 0.85,
+      "mesh_order": 80,
+      "description": "Via layer connecting M1 to M3 (Al, 850 nm)"
+    },
+    "m3_shield": {
+      "layer": [70, 0],
+      "material": "al",
+      "zmin": 1.2,
+      "thickness": 0.4,
+      "mesh_order": 70,
+      "description": "Metal 3 - Top shield (Al, 400 nm)"
+    }
+  }
+}
