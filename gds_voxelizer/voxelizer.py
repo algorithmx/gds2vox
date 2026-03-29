@@ -98,6 +98,74 @@ def _check_manhattan(
                 )
 
 
+def _simplify_polygon(poly: np.ndarray, tol: float = 1e-9) -> np.ndarray:
+    """Remove collinear vertices from polygon.
+    
+    A vertex is collinear if it lies on the straight line between
+    its previous and next neighbors (for axis-aligned Manhattan edges).
+    
+    Parameters
+    ----------
+    poly : (N, 2) array
+        Closed polygon (first vertex == last vertex).
+    tol : float
+        Tolerance for collinearity check.
+    
+    Returns
+    -------
+    np.ndarray
+        Simplified polygon with collinear vertices removed.
+    """
+    n = len(poly)
+    if n <= 4:  # Need at least 4 vertices for a closed rectangle
+        return poly
+    
+    # Find collinear vertices (exclude closing vertex)
+    n_closed = n - 1  # Exclude closing vertex
+    to_remove = []
+    
+    for i in range(1, n_closed):
+        prev_idx = i - 1
+        next_idx = (i + 1) % n_closed  # Wrap around for last vertex
+        
+        p_prev = poly[prev_idx]
+        p_curr = poly[i]
+        p_next = poly[next_idx]
+        
+        # Vector from prev to curr and curr to next
+        v1 = p_curr - p_prev
+        v2 = p_next - p_curr
+        
+        # For Manhattan (axis-aligned) polygons:
+        # Collinear if both vectors are horizontal (dy≈0) or both vertical (dx≈0)
+        is_horizontal = abs(v1[1]) < tol and abs(v2[1]) < tol
+        is_vertical = abs(v1[0]) < tol and abs(v2[0]) < tol
+        
+        if is_horizontal or is_vertical:
+            to_remove.append(i)
+    
+    if not to_remove:
+        return poly
+    
+    # Remove collinear vertices
+    mask = np.ones(n, dtype=bool)
+    mask[to_remove] = False
+    simplified = poly[mask]
+    
+    return simplified
+
+
+def _simplify_polygons(
+    polygons_per_layer: dict[tuple[int, int], list[np.ndarray]],
+    tol: float = 1e-9,
+) -> dict[tuple[int, int], list[np.ndarray]]:
+    """Simplify all polygons by removing collinear vertices."""
+    result: dict[tuple[int, int], list[np.ndarray]] = {}
+    for layer_key, polys in polygons_per_layer.items():
+        result[layer_key] = [_simplify_polygon(p, tol) for p in polys]
+    return result
+
+
 def _contains_points(
     polygon: np.ndarray,
     px: np.ndarray,
@@ -129,6 +197,17 @@ class Voxelizer:
         Fabrication layer definitions with Z positions and materials.
     merge_tolerance : float
         Coordinate snap tolerance for grid construction.
+    padding : float or None
+        Air boundary thickness in um.  ``None`` reads from the layer
+        stack's ``voxelization_params["padding"]``.
+    design_grid_size : float or None
+        If set, snap all XY coordinates to this regular grid spacing
+        to avoid over-fragmentation from cross-layer vertices.
+        Polygon boundaries are preserved exactly.
+    simplify : bool
+        If True, remove collinear vertices (fabrication artifacts) from
+        polygons before grid construction. Default is False for backward
+        compatibility.
     """
 
     __slots__ = (
@@ -136,6 +215,8 @@ class Voxelizer:
         "layer_stack",
         "merge_tolerance",
         "padding",
+        "design_grid_size",
+        "simplify",
         "_grid",
     )
 
@@ -145,6 +226,8 @@ class Voxelizer:
         layer_stack: LayerStack,
         merge_tolerance: float = 1e-6,
         padding: float | None = None,
+        design_grid_size: float | None = None,
+        simplify: bool = False,
     ) -> None:
         self.polygons_per_layer = polygons_per_layer
         self.layer_stack = layer_stack
@@ -152,6 +235,8 @@ class Voxelizer:
         if padding is None:
             padding = layer_stack.voxelization_params.get("padding", 0.0)
         self.padding = float(padding)
+        self.design_grid_size = design_grid_size
+        self.simplify = simplify
         self._grid: Grid | None = None
 
     @classmethod
@@ -161,6 +246,8 @@ class Voxelizer:
         layer_stack: LayerStack | str,
         merge_tolerance: float = 1e-6,
         padding: float | None = None,
+        design_grid_size: float | None = None,
+        simplify: bool = False,
     ) -> Voxelizer:
         """Convenience: load GDS file and return a Voxelizer.
 
@@ -175,11 +262,15 @@ class Voxelizer:
         padding : float or None
             Air boundary thickness in um.  ``None`` reads from the layer
             stack's ``voxelization_params["padding"]``.
+        design_grid_size : float or None
+            If set, snap all XY coordinates to this regular grid spacing.
+        simplify : bool
+            If True, remove collinear vertices from polygons.
         """
         if isinstance(layer_stack, str):
             layer_stack = LayerStack.from_json(layer_stack)
         polygons = load_gds_polygons(gds_path)
-        return cls(polygons, layer_stack, merge_tolerance, padding)
+        return cls(polygons, layer_stack, merge_tolerance, padding, design_grid_size, simplify)
 
     # --- grid construction --------------------------------------------------
 
@@ -188,16 +279,53 @@ class Voxelizer:
         if self._grid is not None:
             return self._grid
 
+        # Simplify polygons if requested (remove collinear vertices)
+        polygons = self.polygons_per_layer
+        if self.simplify:
+            polygons = _simplify_polygons(polygons, self.merge_tolerance)
+
         # Collect all XY vertices
         all_xy: list[np.ndarray] = []
-        for polys in self.polygons_per_layer.values():
+        x_mins, x_maxs, y_mins, y_maxs = [], [], [], []
+        for polys in polygons.values():
             for poly in polys:
                 all_xy.append(poly[:, :2])
+                x_mins.append(poly[:, 0].min())
+                x_maxs.append(poly[:, 0].max())
+                y_mins.append(poly[:, 1].min())
+                y_maxs.append(poly[:, 1].max())
 
         if not all_xy:
             raise ValueError("No polygon vertices found in input")
 
         xy_vertices = np.vstack(all_xy)
+        global_xmin, global_xmax = min(x_mins), max(x_maxs)
+        global_ymin, global_ymax = min(y_mins), max(y_maxs)
+
+        # Apply design grid snapping if specified
+        if self.design_grid_size is not None and self.design_grid_size > 0:
+            grid_size = self.design_grid_size
+
+            def snap_to_grid(vals: np.ndarray) -> np.ndarray:
+                """Snap coordinates to grid, preserving exact boundaries."""
+                result = vals.copy()
+                for i, v in enumerate(vals):
+                    # Check if at boundary
+                    is_boundary = (
+                        abs(v - global_xmin) < 1e-9 or abs(v - global_xmax) < 1e-9 or
+                        abs(v - global_ymin) < 1e-9 or abs(v - global_ymax) < 1e-9
+                    )
+                    if not is_boundary:
+                        result[i] = round(v / grid_size) * grid_size
+                return result
+
+            xy_vertices = np.column_stack([
+                snap_to_grid(xy_vertices[:, 0]),
+                snap_to_grid(xy_vertices[:, 1]),
+            ])
+
+            # Deduplicate after snapping
+            xy_vertices = np.unique(xy_vertices, axis=0)
 
         # Apply XY padding (conceptual closure — air boundary)
         if self.padding > 0:
