@@ -21,10 +21,24 @@ let currentData: VoxelData | null = null;
 let currentMaterials: Map<number, { id: number; name: string; color: [number, number, number]; alpha: number; visible: boolean }> | null = null;
 let perfMonitor: PerformanceMonitor;
 let isSoftwareRendering = false;
-// Scale factors for each axis (X/Y typically 1x, Z needs exaggeration for thin layers)
+// Scale factors for each axis (range [0.2, 5], default 1.0)
 let xScale = 1;
 let yScale = 1;
-let zScale = 20;
+let zScale = 1;
+
+// Log scale mapping: slider 0-100 → scale [0.2, 5]
+// 0 → 0.2, 50 → 1.0, 100 → 5
+const SCALE_MIN = 0.2;
+const SCALE_MAX = 5.0;
+const LOG_MIN = Math.log10(SCALE_MIN);  // -0.699
+const LOG_MAX = Math.log10(SCALE_MAX);  // 0.699
+
+function sliderToScale(sliderValue: number): number {
+  // Map 0-100 to log scale between [SCALE_MIN, SCALE_MAX]
+  const t = sliderValue / 100;
+  const logScale = LOG_MIN + t * (LOG_MAX - LOG_MIN);
+  return Math.pow(10, logScale);
+}
 
 // DOM elements
 const dropZone = document.getElementById("drop-zone")!;
@@ -585,66 +599,51 @@ function setupDragAndDrop(): void {
     if (currentData) frameCamera(currentData);
   });
 
-  // X scale slider
+  // X scale slider (log scale)
   xscaleSlider.addEventListener("input", () => {
-    const newXScale = parseFloat(xscaleSlider.value);
-    xscaleValue.textContent = newXScale.toFixed(1) + "×";
+    const sliderVal = parseInt(xscaleSlider.value);
+    xScale = sliderToScale(sliderVal);
+    xscaleValue.textContent = xScale.toFixed(2) + "×";
     
-    if (currentData && currentMaterials) {
-      xScale = newXScale;
+    if (currentData && currentMaterials && voxelGroup) {
+      voxelGroup.clear();
+      const { mesh } = buildVoxelMesh(currentData, currentMaterials, xScale, yScale, zScale);
+      voxelGroup.add(mesh);
       
-      // Rebuild mesh with new X scale
-      if (voxelGroup) {
-        voxelGroup.clear();
-        const { mesh } = buildVoxelMesh(currentData, currentMaterials, xScale, yScale, zScale);
-        voxelGroup.add(mesh);
-        
-        // Update helpers (bounds change with scale)
-        scene.children = scene.children.filter(c => !(c instanceof THREE.Box3Helper) && !(c instanceof THREE.GridHelper) && !(c instanceof THREE.AxesHelper));
-        addHelpers(currentData);
-      }
+      scene.children = scene.children.filter(c => !(c instanceof THREE.Box3Helper) && !(c instanceof THREE.GridHelper) && !(c instanceof THREE.AxesHelper));
+      addHelpers(currentData);
     }
   });
 
-  // Y scale slider
+  // Y scale slider (log scale)
   yscaleSlider.addEventListener("input", () => {
-    const newYScale = parseFloat(yscaleSlider.value);
-    yscaleValue.textContent = newYScale.toFixed(1) + "×";
+    const sliderVal = parseInt(yscaleSlider.value);
+    yScale = sliderToScale(sliderVal);
+    yscaleValue.textContent = yScale.toFixed(2) + "×";
     
-    if (currentData && currentMaterials) {
-      yScale = newYScale;
+    if (currentData && currentMaterials && voxelGroup) {
+      voxelGroup.clear();
+      const { mesh } = buildVoxelMesh(currentData, currentMaterials, xScale, yScale, zScale);
+      voxelGroup.add(mesh);
       
-      // Rebuild mesh with new Y scale
-      if (voxelGroup) {
-        voxelGroup.clear();
-        const { mesh } = buildVoxelMesh(currentData, currentMaterials, xScale, yScale, zScale);
-        voxelGroup.add(mesh);
-        
-        // Update helpers (bounds change with scale)
-        scene.children = scene.children.filter(c => !(c instanceof THREE.Box3Helper) && !(c instanceof THREE.GridHelper) && !(c instanceof THREE.AxesHelper));
-        addHelpers(currentData);
-      }
+      scene.children = scene.children.filter(c => !(c instanceof THREE.Box3Helper) && !(c instanceof THREE.GridHelper) && !(c instanceof THREE.AxesHelper));
+      addHelpers(currentData);
     }
   });
 
-  // Z scale slider
+  // Z scale slider (log scale)
   zscaleSlider.addEventListener("input", () => {
-    const newZScale = parseFloat(zscaleSlider.value);
-    zscaleValue.textContent = Math.round(newZScale) + "×";
+    const sliderVal = parseInt(zscaleSlider.value);
+    zScale = sliderToScale(sliderVal);
+    zscaleValue.textContent = zScale.toFixed(2) + "×";
     
-    if (currentData && currentMaterials) {
-      zScale = newZScale;
+    if (currentData && currentMaterials && voxelGroup) {
+      voxelGroup.clear();
+      const { mesh } = buildVoxelMesh(currentData, currentMaterials, xScale, yScale, zScale);
+      voxelGroup.add(mesh);
       
-      // Rebuild mesh with new Z scale
-      if (voxelGroup) {
-        voxelGroup.clear();
-        const { mesh } = buildVoxelMesh(currentData, currentMaterials, xScale, yScale, zScale);
-        voxelGroup.add(mesh);
-        
-        // Update helpers (bounds change with scale)
-        scene.children = scene.children.filter(c => !(c instanceof THREE.Box3Helper) && !(c instanceof THREE.GridHelper) && !(c instanceof THREE.AxesHelper));
-        addHelpers(currentData);
-      }
+      scene.children = scene.children.filter(c => !(c instanceof THREE.Box3Helper) && !(c instanceof THREE.GridHelper) && !(c instanceof THREE.AxesHelper));
+      addHelpers(currentData);
     }
   });
 
