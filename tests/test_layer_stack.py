@@ -85,9 +85,12 @@ class TestLayerStackFromJson:
         assert len(ls) == 3
 
     def test_from_real_json(self, real_json):
+        with open(real_json) as f:
+            data = json.load(f)
+
         ls = LayerStack.from_json(real_json)
-        assert ls.name == "RSFQ_layer_stack"
-        assert len(ls) == 13
+        assert ls.name == data["name"]
+        assert len(ls) == len(data["layers"])
 
     def test_sorted_by_mesh_order_descending(self, simple_json):
         ls = LayerStack.from_json(simple_json)

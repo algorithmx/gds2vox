@@ -22,7 +22,7 @@ class VoxelGrid:
     grid : Grid
         Non-uniform coordinate grid (X, Y, Z boundary coordinates).
     voxel_map : np.ndarray
-        ``int32`` array of shape ``(nx, ny, nz)``.  0 = air.
+        ``uint8`` array of shape ``(nx, ny, nz)``.  0 = air.
     material_map : dict[int, str]
         Material ID → name, e.g. ``{0: "air", 1: "nb_m0_ground"}``.
     """

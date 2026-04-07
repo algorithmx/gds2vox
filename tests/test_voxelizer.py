@@ -3,76 +3,67 @@
 import numpy as np
 import pytest
 
-from gds_voxelizer.voxelizer import _pip_ray_cast, _contains_points, Voxelizer
+from gds_voxelizer.voxelizer import Voxelizer, _simplify_polygon
 from gds_voxelizer.layer_stack import LayerStack
 
-
 # -----------------------------------------------------------------------
-#  Ray-casting point-in-polygon
+#  _simplify_polygon
 # -----------------------------------------------------------------------
 
-class TestRayCast:
-    def _unit_square(self):
-        """Closed unit square (0,0)-(1,0)-(1,1)-(0,1)-(0,0)."""
-        return np.array([
-            [0, 0], [1, 0], [1, 1], [0, 1], [0, 0],
-        ], dtype=np.float64)
-
-    def test_inside(self):
-        poly = self._unit_square()
-        result = _pip_ray_cast(
-            np.array([0.5]), np.array([0.5]), poly,
-        )
-        assert result[0] is np.True_
-
-    def test_outside(self):
-        poly = self._unit_square()
-        result = _pip_ray_cast(
-            np.array([2.0]), np.array([2.0]), poly,
-        )
-        assert result[0] is np.False_
-
-    def test_on_edge_consistent(self):
-        poly = self._unit_square()
-        # Points exactly on edges may be inside or outside;
-        # just check it doesn't crash
-        px = np.array([0.0, 0.5, 1.0])
-        py = np.array([0.5, 0.0, 0.5])
-        _pip_ray_cast(px, py, poly)
-
-    def test_many_points(self):
-        poly = self._unit_square()
-        rng = np.random.default_rng(42)
-        px = rng.uniform(-1, 2, 1000)
-        py = rng.uniform(-1, 2, 1000)
-        result = _pip_ray_cast(px, py, poly)
-        assert result.shape == (1000,)
-        assert result.dtype == bool
-
-    def test_triangle(self):
+class TestSimplifyPolygon:
+    def test_standard_rectangle(self):
+        """A simple rectangle with no collinear points should remain unchanged."""
         poly = np.array([
-            [0, 0], [2, 0], [1, 2], [0, 0],
+            [0, 0], [10, 0], [10, 5], [0, 5], [0, 0],
         ], dtype=np.float64)
-        # Centroid at (1, 2/3)
-        result = _pip_ray_cast(np.array([1.0]), np.array([0.667]), poly)
-        assert result[0] is np.True_
+        simplified = _simplify_polygon(poly)
+        assert np.array_equal(simplified, poly)
+        assert len(simplified) == 5
 
-
-# -----------------------------------------------------------------------
-#  _contains_points (shapely or fallback)
-# -----------------------------------------------------------------------
-
-class TestContainsPoints:
-    def test_unit_square(self):
+    def test_collinear_points_horizontal(self):
+        """Collinear points along a horizontal edge should be removed."""
         poly = np.array([
-            [0, 0], [1, 0], [1, 1], [0, 1], [0, 0],
+            [0, 0], [5, 0], [10, 0],  # (5,0) is collinear
+            [10, 5], [0, 5], [0, 0]
         ], dtype=np.float64)
-        px = np.array([0.5, 2.0, -1.0])
-        py = np.array([0.5, 2.0, -1.0])
-        result = _contains_points(poly, px, py)
-        assert result[0] is np.True_
-        assert result[1] is np.False_
-        assert result[2] is np.False_
+        expected = np.array([
+            [0, 0], [10, 0], [10, 5], [0, 5], [0, 0],
+        ], dtype=np.float64)
+        simplified = _simplify_polygon(poly)
+        assert np.array_equal(simplified, expected)
+        assert len(simplified) == 5
+
+    def test_collinear_points_vertical(self):
+        """Collinear points along a vertical edge should be removed."""
+        poly = np.array([
+            [0, 0], [10, 0], [10, 2], [10, 5],  # (10,2) is collinear
+            [0, 5], [0, 0]
+        ], dtype=np.float64)
+        expected = np.array([
+            [0, 0], [10, 0], [10, 5], [0, 5], [0, 0],
+        ], dtype=np.float64)
+        simplified = _simplify_polygon(poly)
+        assert np.array_equal(simplified, expected)
+        assert len(simplified) == 5
+
+    def test_diagonal_points_preserved(self):
+        """Diagonal points (even if visually collinear) should not be removed as they are non-Manhattan."""
+        poly = np.array([
+            [0, 0], [5, 5], [10, 10],  # (5,5) is diagonally collinear
+            [0, 10], [0, 0]
+        ], dtype=np.float64)
+        simplified = _simplify_polygon(poly)
+        # Our implementation only simplifies axis-aligned collinear points safely.
+        assert np.array_equal(simplified, poly)
+        assert len(simplified) == 5
+
+    def test_small_polygon(self):
+        """Small polygons (<= 4 vertices, typical triangle or line) should short-circuit."""
+        poly = np.array([
+            [0, 0], [10, 0], [5, 5], [0, 0]
+        ], dtype=np.float64)
+        simplified = _simplify_polygon(poly)
+        assert np.array_equal(simplified, poly)
 
 
 # -----------------------------------------------------------------------
@@ -219,9 +210,8 @@ class TestVoxelizerDiagonal:
             [0, 0], [5, 0], [5, 2], [2, 5], [0, 5], [0, 0],
         ], dtype=np.float64)
 
-    def test_diagonal_rejected(self):
-        """Diagonal edges must raise NonManhattanEdgeError."""
-        from gds_voxelizer.voxelizer import NonManhattanEdgeError
+    def test_diagonal_filled(self):
+        """Diagonal polygons should rasterize with the scanline filler."""
         from gds_voxelizer.layer_stack import LayerInfo
 
         poly = self._diagonal_polygon()
@@ -229,8 +219,39 @@ class TestVoxelizerDiagonal:
             LayerInfo("metal", (10, 0), "nb", 0.0, 0.2, 50),
         ])
         vox = Voxelizer({(10, 0): [poly]}, stack)
-        with pytest.raises(NonManhattanEdgeError, match="non-axis-aligned"):
-            vox.voxelize()
+        vg = vox.voxelize()
+
+        assert vg.shape == (2, 2, 1)
+        assert vg.num_filled == 4
+        assert np.array_equal(
+            vg.voxel_map[:, :, 0],
+            np.array([[1, 1], [1, 1]], dtype=np.int32),
+        )
+
+    def test_diagonal_boundary_center_filled(self):
+        """Centers that lie exactly on a diagonal boundary should be included."""
+        from gds_voxelizer.layer_stack import LayerInfo
+
+        triangle = np.array([
+            [0, 0], [2, 2], [4, 0], [0, 0],
+        ], dtype=np.float64)
+        # Dummy geometry adds x=3 and y=1 grid lines without affecting z=0 slice.
+        dummy = np.array([
+            [3, 0], [4, 0], [4, 1], [3, 1], [3, 0],
+        ], dtype=np.float64)
+
+        stack = LayerStack(layers=[
+            LayerInfo("target", (10, 0), "nb", 0.0, 0.2, 50),
+            LayerInfo("dummy", (20, 0), "nb", 1.0, 0.2, 40),
+        ])
+        vox = Voxelizer({(10, 0): [triangle], (20, 0): [dummy]}, stack)
+        vg = vox.voxelize()
+
+        assert vg.shape == (3, 2, 3)
+        assert np.array_equal(
+            vg.voxel_map[:, :, 0],
+            np.array([[1, 0], [1, 1], [1, 0]], dtype=np.int32),
+        )
 
 
 # -----------------------------------------------------------------------

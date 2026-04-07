@@ -11,55 +11,15 @@ Pipeline:
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
 
-from .grid import Grid
+from .grid import Grid, _deduplicate_axis
+from .interval_tree import Interval, IntervalTree
 from .io import load_gds_polygons
 from .layer_stack import LayerInfo, LayerStack
 from .voxel_grid import VoxelGrid
-
-# Try shapely for vectorised point-in-polygon (much faster).
-_HAS_SHAPELY = False
-try:
-    from shapely import contains_xy as _shapely_contains_xy
-
-    _HAS_SHAPELY = True
-except ImportError:
-    _shapely_contains_xy = None  # type: ignore[assignment]
-
-
-# -----------------------------------------------------------------------
-#  Point-in-polygon fallback (ray casting)
-# -----------------------------------------------------------------------
-
-def _pip_ray_cast(
-    px: np.ndarray,
-    py: np.ndarray,
-    polygon: np.ndarray,
-) -> np.ndarray:
-    """Vectorised ray-casting point-in-polygon.
-
-    Parameters
-    ----------
-    px, py : 1-D arrays of test point coordinates.
-    polygon : (N, 2) array, closed (first == last).
-
-    Returns
-    -------
-    np.ndarray[bool]
-    """
-    n = len(polygon) - 1  # last == first
-    inside = np.zeros(len(px), dtype=bool)
-    x1, y1 = polygon[:-1, 0], polygon[:-1, 1]
-    x2, y2 = polygon[1:, 0], polygon[1:, 1]
-
-    for i in range(n):
-        cond_y = (y1[i] > py) != (y2[i] > py)
-        slope = (x2[i] - x1[i]) * (py - y1[i]) / (y2[i] - y1[i] + 1e-30) + x1[i]
-        cond_x = px < slope
-        inside ^= (cond_y & cond_x)
-
-    return inside
 
 
 class NonManhattanEdgeError(ValueError):
@@ -120,39 +80,20 @@ def _simplify_polygon(poly: np.ndarray, tol: float = 1e-9) -> np.ndarray:
     if n <= 4:  # Need at least 4 vertices for a closed rectangle
         return poly
     
-    # Find collinear vertices (exclude closing vertex)
-    n_closed = n - 1  # Exclude closing vertex
-    to_remove = []
+    # Vectorized collinearity check (exclude closing vertex)
+    v1 = poly[1:-1] - poly[:-2]
+    v2 = poly[2:] - poly[1:-1]
     
-    for i in range(1, n_closed):
-        prev_idx = i - 1
-        next_idx = (i + 1) % n_closed  # Wrap around for last vertex
-        
-        p_prev = poly[prev_idx]
-        p_curr = poly[i]
-        p_next = poly[next_idx]
-        
-        # Vector from prev to curr and curr to next
-        v1 = p_curr - p_prev
-        v2 = p_next - p_curr
-        
-        # For Manhattan (axis-aligned) polygons:
-        # Collinear if both vectors are horizontal (dy≈0) or both vertical (dx≈0)
-        is_horizontal = abs(v1[1]) < tol and abs(v2[1]) < tol
-        is_vertical = abs(v1[0]) < tol and abs(v2[0]) < tol
-        
-        if is_horizontal or is_vertical:
-            to_remove.append(i)
+    is_horizontal = (np.abs(v1[:, 1]) < tol) & (np.abs(v2[:, 1]) < tol)
+    is_vertical = (np.abs(v1[:, 0]) < tol) & (np.abs(v2[:, 0]) < tol)
+    collinear = is_horizontal | is_vertical
     
-    if not to_remove:
+    if not np.any(collinear):
         return poly
     
-    # Remove collinear vertices
     mask = np.ones(n, dtype=bool)
-    mask[to_remove] = False
-    simplified = poly[mask]
-    
-    return simplified
+    mask[1:-1] = ~collinear
+    return poly[mask]
 
 
 def _simplify_polygons(
@@ -166,19 +107,202 @@ def _simplify_polygons(
     return result
 
 
-def _contains_points(
-    polygon: np.ndarray,
-    px: np.ndarray,
-    py: np.ndarray,
-) -> np.ndarray:
-    """Point-in-polygon test (shapely fast path, ray-cast fallback)."""
-    poly_xy = polygon[:, :2]
-    if _HAS_SHAPELY:
-        from shapely.geometry import Polygon as ShapelyPolygon
+@dataclass(frozen=True, slots=True)
+class _ScanEdge:
+    """Non-horizontal polygon edge for scanline filling."""
 
-        shp = ShapelyPolygon(poly_xy)
-        return _shapely_contains_xy(shp, px, py)
-    return _pip_ray_cast(px, py, poly_xy)
+    ymin: float
+    ymax: float
+    x1: float
+    y1: float
+    inv_slope: float
+
+    def x_at(self, y: float) -> float:
+        return self.x1 + (y - self.y1) * self.inv_slope
+
+
+def _build_edge_interval_tree(
+    polygon: np.ndarray,
+    tolerance: float,
+) -> IntervalTree[_ScanEdge] | None:
+    """Create an interval tree over a polygon's non-horizontal edges."""
+    intervals: list[Interval[_ScanEdge]] = []
+
+    for x1, y1, x2, y2 in zip(
+        polygon[:-1, 0],
+        polygon[:-1, 1],
+        polygon[1:, 0],
+        polygon[1:, 1],
+        strict=False,
+    ):
+        dy = float(y2 - y1)
+        dx = float(x2 - x1)
+        if abs(dy) <= tolerance:
+            continue
+
+        ymin = min(float(y1), float(y2))
+        ymax = max(float(y1), float(y2))
+        if ymax - ymin <= tolerance:
+            continue
+
+        intervals.append(Interval(
+            start=ymin,
+            end=ymax,
+            payload=_ScanEdge(
+                ymin=ymin,
+                ymax=ymax,
+                x1=float(x1),
+                y1=float(y1),
+                inv_slope=dx / dy,
+            ),
+        ))
+
+    if not intervals:
+        return None
+    return IntervalTree(intervals)
+
+
+def _fill_polygon_scanlines(
+    voxel_map: np.ndarray,
+    polygon: np.ndarray,
+    cx: np.ndarray,
+    cy: np.ndarray,
+    i_start: int,
+    i_end: int,
+    j_start: int,
+    j_end: int,
+    k_start: int,
+    k_end: int,
+    material_id: int,
+    tolerance: float,
+) -> None:
+    """Rasterize one polygon with a physical-space scanline fill.
+
+    Voxel centers that land exactly on a polygon boundary are treated as
+    filled. This makes the scanline path robust for diagonal edges on a
+    non-uniform grid, where a center can legitimately align with an edge.
+    """
+    edge_tree = _build_edge_interval_tree(polygon, tolerance)
+    if edge_tree is None:
+        return
+
+    sub_cx = cx[i_start:i_end]
+    sub_cy = cy[j_start:j_end]
+
+    for j_offset, y in enumerate(sub_cy):
+        active_edges = edge_tree.query_point(float(y))
+        if len(active_edges) < 2:
+            continue
+
+        intersections = np.array(
+            [edge.x_at(float(y)) for edge in active_edges],
+            dtype=np.float64,
+        )
+        intersections.sort()
+
+        n_pairs = len(intersections) // 2
+        if n_pairs == 0:
+            continue
+
+        spans = intersections[: 2 * n_pairs].reshape(n_pairs, 2)
+        row_index = j_start + j_offset
+        for x_left, x_right in spans:
+            span_tol = max(
+                tolerance,
+                np.finfo(np.float64).eps * max(1.0, abs(x_left), abs(x_right)),
+            )
+            left = int(np.searchsorted(sub_cx, x_left - span_tol, side="left"))
+            right = int(np.searchsorted(sub_cx, x_right + span_tol, side="right"))
+            if left < right:
+                voxel_map[
+                    i_start + left:i_start + right,
+                    row_index,
+                    k_start:k_end,
+                ] = material_id
+
+
+# -----------------------------------------------------------------------
+#  Axis-separable coordinate merging (sweep-merge)
+# -----------------------------------------------------------------------
+
+def _sweep_merge_1d(
+    coords: np.ndarray,
+    grid_size: float,
+    protected: np.ndarray | None = None,
+) -> np.ndarray:
+    """Merge nearby 1-D coordinates via vectorized sorted-sweep clustering.
+
+    Exploits axis separability of the non-uniform Cartesian grid:
+    each axis is processed independently in O(N log N) time (sort) +
+    O(N) sweep, fully vectorized with numpy — no Python loops over
+    coordinate values.
+
+    Algorithm
+    ---------
+    1. ``np.unique`` — sort and exact-dedup.
+    2. Label clusters via ``cumsum`` on boolean gap mask (gap > grid_size).
+    3. Per-cluster centroid, snapped to nearest ``grid_size`` multiple.
+    4. Final ``np.unique`` (snapping can merge distinct clusters).
+    5. Protected coordinates (bounding-box limits) override nearest rep.
+
+    Parameters
+    ----------
+    coords : 1-D float array
+        Raw coordinate values (unsorted, may contain duplicates).
+    grid_size : float
+        Design grid spacing; coordinates within this distance cluster.
+    protected : 1-D float array or None
+        Coordinates that must be preserved exactly.
+
+    Returns
+    -------
+    np.ndarray
+        Sorted, merged representative coordinates.
+    """
+    uniq = np.unique(coords)
+    if len(uniq) <= 1:
+        return uniq
+
+    # ---- cluster assignment (vectorized) ----
+    gaps = np.diff(uniq)
+    cluster_ids = np.empty(len(uniq), dtype=np.intp)
+    cluster_ids[0] = 0
+    cluster_ids[1:] = np.cumsum(gaps > grid_size)
+    n_clusters = int(cluster_ids[-1]) + 1
+
+    # ---- per-cluster representative ----
+    counts = np.bincount(cluster_ids, minlength=n_clusters).astype(np.float64)
+    sums = np.bincount(cluster_ids, weights=uniq, minlength=n_clusters)
+    centroids = sums / counts
+    # Snap centroid to nearest grid multiple
+    reps = np.round(centroids / grid_size) * grid_size
+
+    # Snapping can merge originally distinct clusters → dedup
+    reps = np.unique(reps)
+
+    # ---- override with protected (boundary) coordinates ----
+    if protected is not None and len(protected) > 0:
+        protected = np.asarray(protected, dtype=np.float64)
+        idx = np.searchsorted(reps, protected).clip(0, len(reps) - 1)
+        left = (idx - 1).clip(0, len(reps) - 1)
+        d_at = np.abs(reps[idx] - protected)
+        d_left = np.abs(reps[left] - protected)
+        nearest = np.where(d_left < d_at, left, idx)
+        nearest_dist = np.minimum(d_left, d_at)
+
+        # Replace nearest reps that are within grid_size
+        within = nearest_dist <= grid_size
+        if np.any(within):
+            reps[nearest[within]] = protected[within]
+
+        # Insert protected coords far from every existing rep
+        far = ~within
+        if np.any(far):
+            reps = np.concatenate([reps, protected[far]])
+
+        reps = np.unique(reps)  # re-sort after modifications
+
+    return reps
 
 
 # -----------------------------------------------------------------------
@@ -275,7 +399,16 @@ class Voxelizer:
     # --- grid construction --------------------------------------------------
 
     def build_grid(self) -> Grid:
-        """Build the non-uniform Grid from polygon vertices + layer Z coords."""
+        """Build the non-uniform Grid from polygon vertices + layer Z coords.
+
+        Exploits axis separability and layered structure:
+
+        * X, Y coordinates are processed per-axis independently — no
+          2-D ``np.unique`` needed.
+        * Per-layer dedup reduces cross-layer merge input.
+        * When ``design_grid_size`` is set, a vectorized sweep-merge
+          clusters nearby coordinates in O(N log N) with no Python loops.
+        """
         if self._grid is not None:
             return self._grid
 
@@ -284,64 +417,84 @@ class Voxelizer:
         if self.simplify:
             polygons = _simplify_polygons(polygons, self.merge_tolerance)
 
-        # Collect all XY vertices
-        all_xy: list[np.ndarray] = []
-        x_mins, x_maxs, y_mins, y_maxs = [], [], [], []
+        # --- Per-layer, per-axis unique coordinate extraction ---
+        # Dedup within each layer first → the cross-layer merge sees
+        # only unique-per-layer values, not raw vertex duplicates.
+        layer_x_sets: list[np.ndarray] = []
+        layer_y_sets: list[np.ndarray] = []
         for polys in polygons.values():
+            lx: list[np.ndarray] = []
+            ly: list[np.ndarray] = []
             for poly in polys:
-                all_xy.append(poly[:, :2])
-                x_mins.append(poly[:, 0].min())
-                x_maxs.append(poly[:, 0].max())
-                y_mins.append(poly[:, 1].min())
-                y_maxs.append(poly[:, 1].max())
+                lx.append(poly[:, 0])
+                ly.append(poly[:, 1])
+            if lx:
+                layer_x_sets.append(np.unique(np.concatenate(lx)))
+                layer_y_sets.append(np.unique(np.concatenate(ly)))
 
-        if not all_xy:
+        if not layer_x_sets:
             raise ValueError("No polygon vertices found in input")
 
-        xy_vertices = np.vstack(all_xy)
-        global_xmin, global_xmax = min(x_mins), max(x_maxs)
-        global_ymin, global_ymax = min(y_mins), max(y_maxs)
+        all_x = np.concatenate(layer_x_sets)
+        all_y = np.concatenate(layer_y_sets)
 
-        # Apply design grid snapping if specified
+        # --- Axis-separable coordinate merging ---
         if self.design_grid_size is not None and self.design_grid_size > 0:
-            grid_size = self.design_grid_size
+            # Vectorized sweep-merge with design grid (no Python loops).
+            gs = self.design_grid_size
+            x_bounds = np.array([all_x.min(), all_x.max()])
+            y_bounds = np.array([all_y.min(), all_y.max()])
+            x_coords = _sweep_merge_1d(all_x, gs, protected=x_bounds)
+            y_coords = _sweep_merge_1d(all_y, gs, protected=y_bounds)
+        else:
+            # Two-pass auto-tolerance dedup — axis-separable version of
+            # the algorithm in grid._auto_snap_tolerance.
+            x_uniq = np.unique(all_x)
+            y_uniq = np.unique(all_y)
 
-            def snap_to_grid(vals: np.ndarray) -> np.ndarray:
-                """Snap coordinates to grid, preserving exact boundaries."""
-                result = vals.copy()
-                for i, v in enumerate(vals):
-                    # Check if at boundary
-                    is_boundary = (
-                        abs(v - global_xmin) < 1e-9 or abs(v - global_xmax) < 1e-9 or
-                        abs(v - global_ymin) < 1e-9 or abs(v - global_ymax) < 1e-9
-                    )
-                    if not is_boundary:
-                        result[i] = round(v / grid_size) * grid_size
-                return result
-
-            xy_vertices = np.column_stack([
-                snap_to_grid(xy_vertices[:, 0]),
-                snap_to_grid(xy_vertices[:, 1]),
+            extents = np.array([
+                (x_uniq[-1] - x_uniq[0]) if len(x_uniq) else 0.0,
+                (y_uniq[-1] - y_uniq[0]) if len(y_uniq) else 0.0,
             ])
+            positive = extents[extents > 0]
+            coarse_tol = (
+                max(float(positive.min()) * 0.01, self.merge_tolerance)
+                if len(positive) > 0
+                else self.merge_tolerance
+            )
 
-            # Deduplicate after snapping
-            xy_vertices = np.unique(xy_vertices, axis=0)
+            x_coarse = _deduplicate_axis(all_x, coarse_tol)
+            y_coarse = _deduplicate_axis(all_y, coarse_tol)
 
-        # Apply XY padding (conceptual closure — air boundary)
+            min_gap = float("inf")
+            for coarse in (x_coarse, y_coarse):
+                if len(coarse) >= 2:
+                    g = np.diff(coarse)
+                    pos = g[g > 0]
+                    if len(pos) > 0:
+                        min_gap = min(min_gap, float(pos.min()))
+
+            snap_tol_xy = (
+                min_gap / 100.0
+                if np.isfinite(min_gap) and min_gap > 0
+                else self.merge_tolerance
+            )
+
+            x_coords = _deduplicate_axis(all_x, snap_tol_xy)
+            y_coords = _deduplicate_axis(all_y, snap_tol_xy)
+
+        # --- Padding (air boundary) ---
         if self.padding > 0:
-            xmin, ymin = xy_vertices.min(axis=0)
-            xmax, ymax = xy_vertices.max(axis=0)
             pad = self.padding
-            pad_pts = np.array([
-                [xmin - pad, ymin - pad],
-                [xmax + pad, ymax + pad],
-            ])
-            xy_vertices = np.vstack([xy_vertices, pad_pts])
+            x_coords = np.concatenate(
+                [[x_coords[0] - pad], x_coords, [x_coords[-1] + pad]]
+            )
+            y_coords = np.concatenate(
+                [[y_coords[0] - pad], y_coords, [y_coords[-1] + pad]]
+            )
 
-        # Z coordinates from layer stack
+        # --- Z coordinates from layer stack ---
         z_coords = self.layer_stack.z_coordinates()
-
-        # Apply Z padding (floor + ceiling air boundary)
         if self.padding > 0:
             z_coords = np.concatenate([
                 [z_coords[0] - self.padding],
@@ -349,20 +502,25 @@ class Voxelizer:
                 [z_coords[-1] + self.padding],
             ])
 
-        self._grid = Grid.from_xy_and_z(xy_vertices, z_coords, self.merge_tolerance)
+        # --- Snap tolerance from final grid coordinates ---
+        snap_tol = self.merge_tolerance
+        for c in (x_coords, y_coords, z_coords):
+            if len(c) >= 2:
+                g = np.diff(c)
+                pos = g[g > 0]
+                if len(pos) > 0:
+                    snap_tol = min(snap_tol, float(pos.min()) / 100.0)
+
+        self._grid = Grid(
+            coords=[x_coords, y_coords, z_coords], snap_tol=snap_tol
+        )
         return self._grid
 
     # --- voxelization -------------------------------------------------------
 
     def voxelize(self) -> VoxelGrid:
         """Run the full voxelization pipeline and return a VoxelGrid.
-
-        Raises
-        ------
-        NonManhattanEdgeError
-            If any polygon edge is not axis-aligned (diagonal).
         """
-        _check_manhattan(self.polygons_per_layer, self.merge_tolerance)
         grid = self.build_grid()
         gx, gy, gz = grid.coords
         nx, ny, nz = grid.shape
@@ -419,15 +577,19 @@ class Voxelizer:
                 if i_start >= i_end or j_start >= j_end:
                     continue
 
-                sub_cx = cx[i_start:i_end]
-                sub_cy = cy[j_start:j_end]
-                xx, yy = np.meshgrid(sub_cx, sub_cy, indexing="ij")
-
-                mask = _contains_points(polygon, xx.ravel(), yy.ravel())
-                mask = mask.reshape(xx.shape)
-
-                # Assign material ID to all matching voxels across Z slices
-                for k in range(k_start, k_end):
-                    voxel_map[i_start:i_end, j_start:j_end, k][mask] = mid
+                _fill_polygon_scanlines(
+                    voxel_map=voxel_map,
+                    polygon=polygon,
+                    cx=cx,
+                    cy=cy,
+                    i_start=i_start,
+                    i_end=i_end,
+                    j_start=j_start,
+                    j_end=j_end,
+                    k_start=k_start,
+                    k_end=k_end,
+                    material_id=mid,
+                    tolerance=self.merge_tolerance,
+                )
 
         return VoxelGrid(grid=grid, voxel_map=voxel_map, material_map=material_map)
